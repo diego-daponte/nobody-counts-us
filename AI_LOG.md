@@ -14,5 +14,6 @@ Tool: Claude (Anthropic), in the Claude desktop app, on a parent's account. All 
 | Sat 12 Dec, 20:56 | Extend the records from five places to every place on my Co-Authored legal map (66 places), keeping each place's review status. | (Diego: fill in.) |
 | Sat 12 Dec, 21:02 | Replace the count with the all-ages estimate from version 2 of my working paper (about 220,000 worldwide), with its sources. | (Diego: fill in.) |
 | Sat 12 Dec, 21:20 | Make the page easier to read without changing my text: dark top band with three key numbers, section links that stay at the top, charts with the number beside each name, records that open one at a time with the age shown, phone layout. | (Diego: fill in.) |
+| Sat 12 Dec, 21:55 | Draw several logo options for the page. | I chose option 1, the tally: four counted strokes and a fifth that is only dots. It is in the page header and the browser-tab icon. |
 
 Add a line each time the tool is used again.

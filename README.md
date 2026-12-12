@@ -1,3 +1,5 @@
+<img src="favicon.svg" alt="Nobody Counts Us logo: four tally strokes and a dotted fifth" width="72">
+
 # Nobody Counts Us
 
 **What happens to surrogacy-born children after the headlines.**
@@ -69,6 +71,7 @@ It is a static site with no build step.
 |---|---|
 | `index.html` | The page |
 | `styles.css` | The styling |
+| `favicon.svg` | The logo, used as the browser-tab icon |
 | `app.js` | Builds the page from the data files |
 | `data/headlines.json` | The three headlines, with sources |
 | `data/counts.json` | The estimate by place of birth and by age, with method, limitations and sources |
@@ -90,6 +93,6 @@ The page stores nothing and sends nothing. There are no cookies, no analytics an
 
 **Planning.** Before the event I prepared a plan with help from my father and Claude. This was declared in the same email.
 
-**Libraries and assets.** None. The site uses plain HTML, CSS and JavaScript and system fonts. Data sources are listed in the data files and on the page.
+**Libraries and assets.** No libraries. The site uses plain HTML, CSS and JavaScript and system fonts. The one asset is the logo (`favicon.svg`, also drawn in the page header): Claude drew five options and I chose the tally, four counted strokes and a fifth that is only dots. Data sources are listed in the data files and on the page.
 
 **Licence.** Code: MIT. Data and text: CC BY 4.0.
