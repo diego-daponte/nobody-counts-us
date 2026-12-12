@@ -1,0 +1,379 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-12",
+  "note": "General information, not legal advice. Each entry carries its own review status.",
+  "not_covered": "The other 49 US states and Washington DC, and every other country.",
+  "jurisdictions": [
+    {
+      "jurisdiction": "England and Wales",
+      "country": "United Kingdom",
+      "review_status": "reviewed-partly",
+      "review_note": "Reviewed by a UK surrogacy lawyer on 6 November 2026. Some parts are still being checked and are marked below.",
+      "last_checked": "2026-12-11",
+      "who_decides_parenthood": "In the UK the person who gives birth is the legal mother, even after surrogacy, and her husband, wife or civil partner is usually the second legal parent; the surrogacy agreement can't be enforced. What made your parents your legal parents was a court order, usually a parental order applied for within about six months of birth: the surrogate had to agree (not before six weeks after birth), an independent parental order reporter checked the order was right for you, and a judge made it with your lifelong welfare as the most important thing. Some parents who don't qualify for a parental order use another court application, for example adoption.",
+      "records": [
+        {
+          "name": "Parental Order Register entry and new birth certificate",
+          "what_it_shows": "After the parental order your birth was registered again in the Parental Order Register and a new birth certificate was issued with your parents' names on it. It is the certificate your family uses.",
+          "held_by": "unknown",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "Applies if you were born in the UK and a parental order was made.",
+          "caveat": ""
+        },
+        {
+          "name": "Original birth record",
+          "what_it_shows": "The first registration of your birth, with the surrogate as your mother. It still exists after the parental order.",
+          "held_by": "unknown",
+          "age_you_can_ask": 18,
+          "how_to_ask": "Apply for the information you need to get a copy of your original birth record (the page does not say which office to apply to).",
+          "conditions": "Your parental order must have been made in England or Wales. You must be offered the chance to talk to a counsellor first.",
+          "caveat": "Being checked: the reviewer is checking whether people born through surrogacy have a formal right to their original birth record at 18. This part may change."
+        },
+        {
+          "name": "Parental order court file",
+          "what_it_shows": "Usually everything filed in the case: the application form (names the surrogate, her contact details at the time, and whether your parents are your genetic parents); the consent forms the surrogate signed; your parents' statement, usually with documents such as the surrogacy agreement, a statement from the fertility doctor or a DNA test, any court order from abroad, and sometimes profiles of the surrogate or egg donor, photographs or financial records; and the parental order reporter's report explaining why the order was best for you.",
+          "held_by": "The court that made the order; kept as a private file for 100 years.",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "Ask the court office and show who you are. A High Court judge then decides whether you can see it.",
+          "conditions": "It is a request, not an automatic right. The page suggests having someone you trust with you when you read it.",
+          "caveat": "Found out by the reviewer from court staff in December 2026, and in line with the courts' published rules on how long files are kept. Still being checked: whether files held by local family courts are kept for as long, and from what age you can ask on your own."
+        },
+        {
+          "name": "Declaration of parentage court file (if your parents got this instead of a parental order)",
+          "what_it_shows": "unknown",
+          "held_by": "The court (not further specified); kept only until you're 25.",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "Only applies if your parents got a declaration of parentage instead of a parental order.",
+          "caveat": "Mentioned inside the 'still being checked' small-print note on the court file."
+        },
+        {
+          "name": "HFEA donor record: non-identifying information",
+          "what_it_shows": "Information that doesn't identify the donor, such as a physical description.",
+          "held_by": "HFEA (the fertility regulator)",
+          "age_you_can_ask": 16,
+          "how_to_ask": "Ask the HFEA (no further procedure given on the page).",
+          "conditions": "Only if a UK clinic used donated eggs or sperm. Your parents can ask for non-identifying information at any time, but never for the donor's identity. If treatment happened abroad, the HFEA won't have the donor's details; it depends on the clinic or agency in that country.",
+          "caveat": ""
+        },
+        {
+          "name": "HFEA donor record: donor's identity",
+          "what_it_shows": "The donor's name and last known address.",
+          "held_by": "HFEA (the fertility regulator)",
+          "age_you_can_ask": 18,
+          "how_to_ask": "Ask the HFEA (no further procedure given on the page).",
+          "conditions": "Only if a UK clinic used donated eggs or sperm and the donor donated on or after 1 April 2005. Not available if the treatment happened abroad.",
+          "caveat": ""
+        }
+      ],
+      "born_elsewhere_note": "Many UK families have children through surrogacy in other countries, often the US. In UK law a foreign birth certificate or court order naming your parents doesn't make them your legal parents here; they still need a UK parental order. You probably have more than one set of papers: a birth certificate from the country where you were born, perhaps a court order from there, and the UK parental order. If a UK parental order was made and at least one parent was British at the time, you are British automatically; before the order, families can sometimes apply for a British passport but sometimes have to register the child as British first or apply for a visa. How it fits together for one family is a question for a specialist lawyer.",
+      "what_might_change": "In 2023 the Law Commission of England and Wales and the Scottish Law Commission proposed a new surrogacy law, including a way for parents to be legal parents from birth in some UK surrogacy cases and a register so people born through surrogacy could find out about their origins. These are proposals, not law. In April 2025 the Government said it was unable to prioritise surrogacy reform. On 7 September 2026 MPs debated a petition signed by more than 113,000 people; the minister said the Government is \"not in a position to bring forward legislation on surrogacy reform immediately\" and will respond to the proposals in due course.",
+      "unknowns": [
+        "Whether people born through surrogacy have a formal right to their original birth record at 18 (being checked; may change).",
+        "Whether parental order files held by local family courts are kept for as long as 100 years (being checked).",
+        "From what age you can ask to see the court file on your own (being checked).",
+        "Which office holds the Parental Order Register and original birth record for England and Wales is not named on the page.",
+        "What donor information exists when treatment happened abroad depends on the clinic or agency in that country."
+      ],
+      "basis": "Co-Authored legal map (co-authored.org, private beta), written July to December 2026.",
+      "further_reading": [
+        {
+          "title": "Human Fertilisation and Embryology Act 2008, section 54 (parental orders)",
+          "url": "https://www.legislation.gov.uk/ukpga/2008/22/section/54"
+        },
+        {
+          "title": "HFEA: information for donor-conceived people",
+          "url": "https://www.hfea.gov.uk/donation/"
+        },
+        {
+          "title": "Law Commission: surrogacy project",
+          "url": "https://lawcom.gov.uk/project/surrogacy/"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Scotland",
+      "country": "United Kingdom",
+      "review_status": "reviewed",
+      "review_note": "Checked by a surrogacy lawyer in Scotland in December 2026.",
+      "last_checked": "2026-12-11",
+      "who_decides_parenthood": "The same UK law applies: the surrogate is the legal mother at birth and a parental order makes your parents your legal parents. In Scotland the order comes from the Court of Session or a sheriff court. The court appoints a reporting officer, who checks the agreements and conditions, and a curator ad litem, who looks at what's best for you; these are two separate roles usually done by the same person.",
+      "records": [
+        {
+          "name": "Scotland's Parental Order Register entry and new birth certificate",
+          "what_it_shows": "After the order you are entered in Scotland's Parental Order Register and a new birth certificate is issued (UK-wide: with your parents' names on it).",
+          "held_by": "National Records of Scotland",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "",
+          "caveat": ""
+        },
+        {
+          "name": "Original birth entry",
+          "what_it_shows": "Your first birth registration (UK-wide: with the surrogate as your mother). It is kept but isn't open to the public.",
+          "held_by": "National Records of Scotland",
+          "age_you_can_ask": 16,
+          "how_to_ask": "Ask National Records of Scotland for the link to your original birth entry.",
+          "conditions": "You'll be offered counselling first, but you don't have to take it. The page notes 16 is two years younger than in the rest of the UK.",
+          "caveat": ""
+        },
+        {
+          "name": "Parental order court file",
+          "what_it_shows": "The court file about your parental order (contents are described on the page only in the England and Wales section).",
+          "held_by": "The court (Court of Session or a sheriff court makes the order); otherwise kept closed.",
+          "age_you_can_ask": 16,
+          "how_to_ask": "unknown",
+          "conditions": "The file is otherwise kept closed.",
+          "caveat": ""
+        },
+        {
+          "name": "HFEA donor record: non-identifying information",
+          "what_it_shows": "Information that doesn't identify the donor, such as a physical description.",
+          "held_by": "HFEA (the fertility regulator)",
+          "age_you_can_ask": 16,
+          "how_to_ask": "Ask the HFEA (no further procedure given on the page).",
+          "conditions": "Only if a UK clinic used donated eggs or sperm. Parents can ask for non-identifying information at any time, never the donor's identity. Not held if treatment happened abroad.",
+          "caveat": "Stated in the England and Wales part of the page about 'a UK clinic'; not repeated in the Scotland section."
+        },
+        {
+          "name": "HFEA donor record: donor's identity",
+          "what_it_shows": "The donor's name and last known address.",
+          "held_by": "HFEA (the fertility regulator)",
+          "age_you_can_ask": 18,
+          "how_to_ask": "Ask the HFEA (no further procedure given on the page).",
+          "conditions": "Only if a UK clinic used donated eggs or sperm and the donor donated on or after 1 April 2005. Not held if treatment happened abroad.",
+          "caveat": "Stated in the England and Wales part of the page about 'a UK clinic'; not repeated in the Scotland section."
+        }
+      ],
+      "born_elsewhere_note": "UK-wide (not repeated in the Scotland section): a foreign birth certificate or court order naming your parents doesn't make them your legal parents in UK law; they still need a UK parental order. You probably have more than one set of papers (foreign birth certificate, perhaps a foreign court order, and the UK parental order). If a UK parental order was made and at least one parent was British at the time, you are British automatically. How it fits together for one family is a question for a specialist lawyer.",
+      "what_might_change": "In 2023 the Law Commission of England and Wales and the Scottish Law Commission proposed a new surrogacy law, including legal parenthood from birth in some UK surrogacy cases and a register so people born through surrogacy could find out about their origins. These are proposals, not law. In April 2025 the Government said it was unable to prioritise surrogacy reform. On 7 September 2026 MPs debated a petition signed by more than 113,000 people; the minister said the Government is \"not in a position to bring forward legislation on surrogacy reform immediately\" and will respond in due course.",
+      "unknowns": [
+        "How to ask to see the Scottish court file is not stated.",
+        "How long Scottish court files are kept is not stated (the 100-year figure is given for parental order files generally, in the England and Wales section).",
+        "What donor information exists when treatment happened abroad depends on the clinic or agency in that country."
+      ],
+      "basis": "Co-Authored legal map (co-authored.org, private beta), written July to December 2026.",
+      "further_reading": [
+        {
+          "title": "Human Fertilisation and Embryology Act 2008, section 54 (parental orders)",
+          "url": "https://www.legislation.gov.uk/ukpga/2008/22/section/54"
+        },
+        {
+          "title": "National Records of Scotland",
+          "url": "https://www.nrscotland.gov.uk/"
+        },
+        {
+          "title": "HFEA: information for donor-conceived people",
+          "url": "https://www.hfea.gov.uk/donation/"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Northern Ireland",
+      "country": "United Kingdom",
+      "review_status": "not-reviewed",
+      "review_note": "Not yet reviewed. This section is being checked by a surrogacy lawyer in Northern Ireland.",
+      "last_checked": "2026-12-11",
+      "who_decides_parenthood": "The same UK law applies: the surrogate is the legal mother at birth and a parental order makes your parents your legal parents. Parental orders are usually made by the High Court in Belfast. The court appoints an independent guardian for the child, now called a Children's Court Guardian, who checks the order is right for you.",
+      "records": [
+        {
+          "name": "Parental Order Register entry and new birth certificate",
+          "what_it_shows": "After the order you are entered in a Parental Order Register and a new birth certificate is issued (UK-wide: with your parents' names on it).",
+          "held_by": "General Register Office for Northern Ireland",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "",
+          "caveat": "Section is being checked by a surrogacy lawyer in Northern Ireland."
+        },
+        {
+          "name": "Original birth record",
+          "what_it_shows": "Your first birth registration (UK-wide: with the surrogate as your mother). It is kept but sealed.",
+          "held_by": "unknown",
+          "age_you_can_ask": 18,
+          "how_to_ask": "Apply for the information you need to get your original birth record (office not named).",
+          "conditions": "Counselling is available if you ask for it.",
+          "caveat": "Section is being checked by a surrogacy lawyer in Northern Ireland."
+        },
+        {
+          "name": "Parental order court file",
+          "what_it_shows": "unknown",
+          "held_by": "unknown",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "",
+          "caveat": "Whether and when you can see the court file isn't clear yet, and the site has asked its reviewer."
+        },
+        {
+          "name": "HFEA donor record: non-identifying information",
+          "what_it_shows": "Information that doesn't identify the donor, such as a physical description.",
+          "held_by": "HFEA (the fertility regulator)",
+          "age_you_can_ask": 16,
+          "how_to_ask": "Ask the HFEA (no further procedure given on the page).",
+          "conditions": "Only if a UK clinic used donated eggs or sperm. Parents can ask for non-identifying information at any time, never the donor's identity. Not held if treatment happened abroad.",
+          "caveat": "Stated in the England and Wales part of the page about 'a UK clinic'; not repeated in the Northern Ireland section."
+        },
+        {
+          "name": "HFEA donor record: donor's identity",
+          "what_it_shows": "The donor's name and last known address.",
+          "held_by": "HFEA (the fertility regulator)",
+          "age_you_can_ask": 18,
+          "how_to_ask": "Ask the HFEA (no further procedure given on the page).",
+          "conditions": "Only if a UK clinic used donated eggs or sperm and the donor donated on or after 1 April 2005. Not held if treatment happened abroad.",
+          "caveat": "Stated in the England and Wales part of the page about 'a UK clinic'; not repeated in the Northern Ireland section."
+        }
+      ],
+      "born_elsewhere_note": "UK-wide (not repeated in the Northern Ireland section): a foreign birth certificate or court order naming your parents doesn't make them your legal parents in UK law; they still need a UK parental order. You probably have more than one set of papers (foreign birth certificate, perhaps a foreign court order, and the UK parental order). If a UK parental order was made and at least one parent was British at the time, you are British automatically. How it fits together for one family is a question for a specialist lawyer.",
+      "what_might_change": "UK-wide: in April 2025 the Government said it was unable to prioritise surrogacy reform; on 7 September 2026 MPs debated a petition signed by more than 113,000 people and the minister said the Government is \"not in a position to bring forward legislation on surrogacy reform immediately\" and will respond to the proposals in due course. The 2023 reform proposals (legal parenthood from birth in some cases; a register of origins) came from the Law Commission of England and Wales and the Scottish Law Commission; the page does not say whether they would cover Northern Ireland.",
+      "unknowns": [
+        "Whether and when you can see the court file isn't clear yet (the site has asked its reviewer).",
+        "The whole Northern Ireland section is still being checked by a surrogacy lawyer in Northern Ireland.",
+        "Which office you apply to for the original birth record is not named.",
+        "Whether the 2023 Law Commission proposals would apply to Northern Ireland is not stated.",
+        "What donor information exists when treatment happened abroad depends on the clinic or agency in that country."
+      ],
+      "basis": "Co-Authored legal map (co-authored.org, private beta), written July to December 2026.",
+      "further_reading": [
+        {
+          "title": "Human Fertilisation and Embryology Act 2008, section 54 (parental orders)",
+          "url": "https://www.legislation.gov.uk/ukpga/2008/22/section/54"
+        },
+        {
+          "title": "HFEA: information for donor-conceived people",
+          "url": "https://www.hfea.gov.uk/donation/"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "California",
+      "country": "United States",
+      "review_status": "reviewed",
+      "review_note": "Reviewed by a US surrogacy lawyer on 6 November 2026.",
+      "last_checked": "2026-12-06",
+      "who_decides_parenthood": "There is no single US surrogacy law; each state makes its own rules. In California surrogacy is allowed by a state law and paid surrogacy is allowed. Your parents probably asked a court for a parentage judgment before you were born; if the agreement met the legal steps, the court had to declare them your parents and the surrogate not a parent, usually without a hearing. Marriage and a genetic link aren't needed, and traditional surrogacy (using the surrogate's own egg) also requires a parentage order.",
+      "records": [
+        {
+          "name": "Birth certificate",
+          "what_it_shows": "With a pre-birth judgment, your parents are on your birth certificate from the start.",
+          "held_by": "unknown",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "",
+          "caveat": ""
+        },
+        {
+          "name": "Final parentage judgment",
+          "what_it_shows": "The court's judgment declaring your parents your legal parents and the surrogate not a parent. It is the one part of the court file that is not confidential.",
+          "held_by": "The court (not further specified)",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "The page says only: 'You can get the final judgment.' No age or procedure is given.",
+          "caveat": ""
+        },
+        {
+          "name": "Rest of the court file (including the surrogacy agreement)",
+          "what_it_shows": "The court file is confidential apart from the final judgment. The surrogate's identifying details can be blacked out on request. The surrogacy agreement only has to say whether donor eggs or sperm were used, not who the donor was.",
+          "held_by": "The court (not further specified)",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "The law doesn't say whether you can see the rest of your court file, though as a party to the case you may be able to.",
+          "caveat": "The page itself says the law doesn't say whether you can see the rest of the file."
+        },
+        {
+          "name": "Donor identifying information",
+          "what_it_shows": "The donor's identifying information (the page does not list what that includes).",
+          "held_by": "unknown",
+          "age_you_can_ask": 18,
+          "how_to_ask": "unknown",
+          "conditions": "California law by default requires donor disclosure at the child's age of 18, but donors are allowed to opt out of having their identifying information disclosed.",
+          "caveat": ""
+        }
+      ],
+      "born_elsewhere_note": "The US page has no 'born abroad' section; it covers the reverse case. Every child born in the US is a US citizen, including children of parents from other countries who came to the US for surrogacy (the page says the Supreme Court confirmed this in June 2026). If your parents live in another country, that country may not recognise US papers and may need its own court order or adoption; the page points to the UK and Italy pages. If you were born in one state and your parents lived in another, the answers can depend on both.",
+      "what_might_change": "New court rules and forms for surrogacy cases began on 1 July 2026, keeping the files confidential.",
+      "unknowns": [
+        "Whether you can see the rest of your court file beyond the final judgment (the law doesn't say; as a party to the case you may be able to).",
+        "From what age and by what procedure you can get the final judgment is not stated.",
+        "Who holds donor information and how to ask for it at 18 is not stated; donors can opt out of identity disclosure.",
+        "Which office holds the birth certificate, and whether any earlier/original birth record exists, is not stated."
+      ],
+      "basis": "Co-Authored legal map (co-authored.org, private beta), written July to December 2026.",
+      "further_reading": [
+        {
+          "title": "California Family Code, section 7962 (gestational carrier agreements)",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=7962"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Italy",
+      "country": "Italy",
+      "review_status": "reviewed",
+      "review_note": "Reviewed by a family lawyer in Rome on 27 October 2026.",
+      "last_checked": "2026-12-06",
+      "who_decides_parenthood": "Surrogacy has been a crime in Italy since 2004 and, since 3 December 2024, also for Italian citizens who arrange it abroad, so almost every Italian child born through surrogacy was born abroad; usually a court or the law in the country of birth decided first, and Italy then decides how much of that it recognises. Italy's highest courts have ruled that the genetically related parent can be entered in the Italian records, but the other parent usually has to adopt you through an Italian court ('adoption in particular cases'), which since 2022 also makes you part of their whole family. In practice this mostly affects families with two dads: since July 2023 a government circular lets town halls record only the genetic father, confirmed by a DNA test, while for a mum and a dad foreign certificates are generally recorded without much difficulty.",
+      "records": [
+        {
+          "name": "Foreign birth certificate (and, in many countries, a foreign court order)",
+          "what_it_shows": "Names your parents. Whether the surrogate is named depends on that country's law; in the US a court order made before or after the birth, depending on the state, usually means only your parents are named.",
+          "held_by": "The country where you were born (office not specified)",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "Whatever can be found out is in the records, and under the law, of the country where you were born.",
+          "caveat": ""
+        },
+        {
+          "name": "Italian civil register copy of your birth",
+          "what_it_shows": "Names only your genetic parent. Usually the surrogate isn't in Italian records at all, because the town hall only sees the birth certificate. In a few countries, such as Colombia, the surrogate is named as the mother at first and only removed later by a court; if the certificate was copied into Italian records before that, she stays recorded as the mother in Italy.",
+          "held_by": "The town hall (Comune), in its civil register",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "",
+          "caveat": ""
+        },
+        {
+          "name": "Adoption in particular cases (annotation on the Italian record)",
+          "what_it_shows": "If your other (non-genetic) parent adopts you, the adoption is added to the Italian record later.",
+          "held_by": "The town hall (Comune) civil register; the adoption is made by an Italian court",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "",
+          "caveat": ""
+        },
+        {
+          "name": "Adopted people's right to learn about their origins",
+          "what_it_shows": "Adopted people in Italy can ask to learn about their origins.",
+          "held_by": "unknown",
+          "age_you_can_ask": 25,
+          "how_to_ask": "unknown",
+          "conditions": "From 25, or from 18 for serious health reasons. The page says this right is unlikely to help after surrogacy abroad, because Italian law doesn't treat the surrogate as your mother and the law of the country where you were born applies.",
+          "caveat": "Page says it is unlikely to help after surrogacy abroad."
+        },
+        {
+          "name": "Donor information (Italian clinic)",
+          "what_it_shows": "If donated eggs or sperm were used at an Italian clinic, the donor stays anonymous. Health information can only be shared with doctors.",
+          "held_by": "unknown",
+          "age_you_can_ask": "unknown",
+          "how_to_ask": "unknown",
+          "conditions": "No right to the donor's identity; health information only to doctors.",
+          "caveat": ""
+        }
+      ],
+      "born_elsewhere_note": "Almost every Italian child born through surrogacy was born abroad, often in the US, Canada or Ukraine. The child is never punished and the law doesn't take away the child's rights, but Italy only partly recognises the parents named on a foreign birth certificate. Italian law gives no right to learn who the surrogate was; whatever can be found out is in the records, and under the law, of the country of birth. Citizenship passes only through a parent Italy recognises (usually the genetic parent, or the other parent after adoption). Since 2025, a child born abroad who also has another nationality is Italian from birth only in some cases (e.g. a parent or grandparent had only Italian citizenship, or the Italian parent lived in Italy for two years before the birth); otherwise parents can make a declaration within a time limit, and for children already under 18 when the change came in the deadline is 31 May 2029. The Constitutional Court upheld these changes in April 2026. Families should check their own case with a lawyer or the consulate.",
+      "what_might_change": "In March 2026 Italy's highest court was asked whether a parent could be recognised without adoption; it hasn't answered yet, and lawyers who work with these families don't expect it to change much. A bigger change could come from the European Union, if parents recorded in one EU country had to be recognised in all the others. Under the 2024 law a case can only start if an official (a consulate, a registrar or a juvenile court) reports it; some reports have been made, but as of October 2026 no prosecution had been made public.",
+      "unknowns": [
+        "The highest court has not yet answered the March 2026 question about recognising a parent without adoption.",
+        "Italian law gives no right to learn who the surrogate was; what you can find out depends entirely on the country where you were born.",
+        "No age or procedure is given for getting your own Italian civil register record or foreign birth documents.",
+        "Whether any prosecution under the 2024 law has happened is not publicly known (none made public as of October 2026)."
+      ],
+      "basis": "Co-Authored legal map (co-authored.org, private beta), written July to December 2026.",
+      "further_reading": [
+        {
+          "title": "Italian Consulate General in Los Angeles: notice on Law 169/2024",
+          "url": "https://conslosangeles.esteri.it/en/?p=6698"
+        }
+      ]
+    }
+  ]
+}

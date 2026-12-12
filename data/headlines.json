@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "date": "March 2022",
+      "place": "Ukraine",
+      "headline": "War breaks out in one of the world's largest surrogacy destinations. Newborns wait in Kyiv for parents who cannot reach them.",
+      "after": "Those babies are now four years old and live all over the world. Ukraine publishes no official count of surrogacy births, so nobody knows how many there are.",
+      "sources": [
+        {
+          "title": "Quartz, 2022",
+          "url": "https://qz.com/2133797/russias-invasion-is-damaging-ukraines-booming-surrogacy-industry"
+        }
+      ]
+    },
+    {
+      "date": "March 2023",
+      "place": "United Kingdom",
+      "headline": "The Law Commissions propose a new surrogacy law, including a register so people born through surrogacy can find out about their origins.",
+      "after": "In April 2025 the Government said it could not prioritise the reform. In September 2026, after MPs debated a petition signed by more than 110,000 people, the minister said it was \"not in a position to bring forward legislation on surrogacy reform immediately\". There is still no register.",
+      "sources": [
+        {
+          "title": "Law Commission: surrogacy project",
+          "url": "https://lawcom.gov.uk/project/surrogacy/"
+        },
+        {
+          "title": "UK Parliament petition 763161",
+          "url": "https://petition.parliament.uk/petitions/763161"
+        }
+      ]
+    },
+    {
+      "date": "October 2024",
+      "place": "Italy",
+      "headline": "Italy extends its surrogacy ban to Italians who arrange surrogacy abroad. The law takes effect on 3 December 2024.",
+      "after": "The children already born are still Italian children. Italian law gives them no right to learn who their surrogate was, and often only one parent is on their Italian record until the other adopts them.",
+      "sources": [
+        {
+          "title": "NPR, 17 October 2024",
+          "url": "https://www.npr.org/2024/10/17/nx-s1-5154977/italy-bans-people-from-travelling-abroad-to-seek-surrogacy"
+        },
+        {
+          "title": "Italian Consulate General in Los Angeles",
+          "url": "https://conslosangeles.esteri.it/en/?p=6698"
+        }
+      ]
+    }
+  ]
+}

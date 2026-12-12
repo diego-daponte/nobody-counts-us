@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-12",
+  "population": "People born through surrogacy who are aged 12 to 25 in 2026 (born roughly 2001 to 2014), grouped by where their family lives.",
+  "headline": {
+    "worldwide": "tens of thousands",
+    "english_speaking": "around 20,000",
+    "countries_that_count_them": 0
+  },
+  "rows": [
+    {
+      "place": "United States",
+      "low": 13000,
+      "high": 19000,
+      "basis": "clinic",
+      "basis_note": "US fertility clinic data (CDC). Counts treatments that use a surrogate, not babies born."
+    },
+    {
+      "place": "United Kingdom",
+      "low": 1500,
+      "high": 3000,
+      "basis": "court",
+      "basis_note": "Family court statistics on parental orders. Not every family applies for one."
+    },
+    {
+      "place": "Australia",
+      "low": 800,
+      "high": 1600,
+      "basis": "official",
+      "basis_note": "ANZARD fertility reports and Home Affairs figures on overseas surrogacy births."
+    },
+    {
+      "place": "Canada",
+      "low": 600,
+      "high": 1600,
+      "basis": "clinic",
+      "basis_note": "Canadian fertility clinic register (CARTR)."
+    },
+    {
+      "place": "Ireland and New Zealand",
+      "low": null,
+      "high": null,
+      "text": "a few hundred",
+      "basis": "estimate",
+      "basis_note": "Published estimates."
+    },
+    {
+      "place": "Rest of Europe and Israel",
+      "low": 5000,
+      "high": 15000,
+      "basis": "estimate",
+      "basis_note": "Israeli Ministry of Health figures; published estimates elsewhere."
+    },
+    {
+      "place": "Everywhere else",
+      "low": null,
+      "high": null,
+      "text": "unknown, possibly tens of thousands",
+      "basis": "none",
+      "basis_note": "Most countries publish nothing."
+    }
+  ],
+  "growth": [
+    "The US now has more than seven times as many surrogacy treatments a year as it did in 2004.",
+    "In the UK the number of parental orders has more than quadrupled since 2011.",
+    "In ten years there will probably be at least twice as many people aged 12 to 25 born through surrogacy."
+  ],
+  "caveats": [
+    "The US counts IVF treatments that use a surrogate, not babies born.",
+    "The UK counts court orders, and not every family applies.",
+    "Most countries publish nothing.",
+    "Births across borders can go uncounted in both places.",
+    "Surrogacy using the surrogate's own egg may leave no medical record."
+  ],
+  "method": "Rough estimates of how many people aged 12 to 25 in 2026 were born through surrogacy, grouped by the country where their family lives, not where they were born (a British family whose baby was born in California counts as British). For each country, surrogacy births were added up for the years when today's 12-to-25-year-olds were born (roughly 2001 to 2014), using official records where they exist: US fertility clinic data from the CDC, UK family court statistics, Australian and Canadian fertility reports, and Israeli Ministry of Health figures. Where there were no records, published estimates were used. Caveats stated: the US counts IVF treatments that use a surrogate, not babies born; the UK counts court orders, and not every family applies; most countries publish nothing; cross-border births can go uncounted in both places; surrogacy using the surrogate's own egg may leave no medical record.",
+  "sources": [
+    {
+      "title": "US: CDC National ART Surveillance System (Perkins et al., 2016)",
+      "url": "https://stacks.cdc.gov/view/cdc/160667"
+    },
+    {
+      "title": "US: American Society for Reproductive Medicine, gestational carrier data 2004 to 2023",
+      "url": "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states"
+    },
+    {
+      "title": "UK: Ministry of Justice, Family Court Statistics Quarterly (parental orders)",
+      "url": "https://www.gov.uk/government/statistics/family-court-statistics-quarterly-october-to-december-2025"
+    },
+    {
+      "title": "Canada: CARTR annual report 2025",
+      "url": "https://cfas.ca/_Library/CARTR/2025_CARTR_annual_report_CFAS_2024_Data_.pdf"
+    },
+    {
+      "title": "Australia and New Zealand: ANZARD reports; Department of Home Affairs figures",
+      "url": ""
+    },
+    {
+      "title": "Israel: Ministry of Health data, as reported in published research",
+      "url": ""
+    },
+    {
+      "title": "Global: Hague Conference on Private International Law, Preliminary Document No 10 (2012)",
+      "url": "https://assets.hcch.net/docs/b4114840-8e21-4f34-b054-43fe4c01ab32.pdf"
+    }
+  ]
+}
