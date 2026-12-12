@@ -5,7 +5,7 @@
 "use strict";
 
 // Change this number whenever the data files change.
-var DATA_VERSION = 6;
+var DATA_VERSION = 7;
 
 // ---------- small helpers ----------
 
