@@ -4,6 +4,9 @@
 
 "use strict";
 
+// Change this number whenever the data files change.
+var DATA_VERSION = 3;
+
 // ---------- small helpers ----------
 
 // Make a new HTML element with optional class and text.
@@ -397,7 +400,8 @@ function load(name) {
   if (window.NCU_INLINE && window.NCU_INLINE[name]) {
     return Promise.resolve(window.NCU_INLINE[name]);
   }
-  return fetch("data/" + name + ".json").then(function (res) {
+  // The version number makes browsers fetch the newest data, not an old saved copy.
+  return fetch("data/" + name + ".json?v=" + DATA_VERSION).then(function (res) {
     if (!res.ok) throw new Error("Could not load " + name);
     return res.json();
   });
