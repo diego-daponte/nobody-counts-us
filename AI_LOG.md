@@ -16,5 +16,6 @@ Tool: Claude (Anthropic), in the Claude desktop app, on a parent's account. All 
 | Sat 12 Dec, 21:20 | Make the page easier to read without changing my text: dark top band with three key numbers, section links that stay at the top, charts with the number beside each name, records that open one at a time with the age shown, phone layout. | (Diego: fill in.) |
 | Sat 12 Dec, 21:55 | Draw several logo options for the page. | I chose option 1, the tally: four counted strokes and a fifth that is only dots. It is in the page header and the browser-tab icon. |
 | Sat 12 Dec, 22:00 | Make the section links easier to see: a dark bar, larger links, and the section being read marked in gold. | (Diego: fill in.) |
+| Sat 12 Dec, 22:30 | Change the “last checked” date on the 60 entries dated 6 December (the US, Italy and Australia) to 12 December. | (Diego: fill in.) |
 
 Add a line each time the tool is used again.
