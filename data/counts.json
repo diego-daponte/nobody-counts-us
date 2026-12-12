@@ -1,106 +1,368 @@
 {
-  "schema_version": 1,
-  "generated": "2026-12-12",
-  "population": "People born through surrogacy who are aged 12 to 25 in 2026 (born roughly 2001 to 2014), grouped by where their family lives.",
-  "headline": {
-    "worldwide": "tens of thousands",
-    "english_speaking": "around 20,000",
-    "countries_that_count_them": 0
+ "schema_version": 2,
+ "generated": "2026-12-12",
+ "source_paper": "How many of us? People born through surrogacy, at every age. Co-Authored working paper, version 2, 12 December 2026.",
+ "population": "Everyone born through surrogacy, at every age, from the first known arrangements in the United States in 1976 to the end of 2026. Figures are estimates, not counts.",
+ "headline": {
+  "countries_that_count_them": 0,
+  "world_central": 220000,
+  "world_low": 140000,
+  "world_high": 400000,
+  "per_year_now": 12000,
+  "per_year_2000": 1300,
+  "english_speaking_all_ages": 94000,
+  "english_speaking_low": 87000,
+  "english_speaking_high": 108000,
+  "resting_on_records": 95000
+ },
+ "world_by_birthplace": [
+  {
+   "place": "United States",
+   "low": 76000,
+   "central": 93500,
+   "high": 113300,
+   "evidence": "Strong after 1999; weak before",
+   "evidence_level": "good"
   },
-  "rows": [
-    {
-      "place": "United States",
-      "low": 13000,
-      "high": 19000,
-      "basis": "clinic",
-      "basis_note": "US fertility clinic data (CDC). Counts treatments that use a surrogate, not babies born."
-    },
-    {
-      "place": "United Kingdom",
-      "low": 1500,
-      "high": 3000,
-      "basis": "court",
-      "basis_note": "Family court statistics on parental orders. Not every family applies for one."
-    },
-    {
-      "place": "Australia",
-      "low": 800,
-      "high": 1600,
-      "basis": "official",
-      "basis_note": "ANZARD fertility reports and Home Affairs figures on overseas surrogacy births."
-    },
-    {
-      "place": "Canada",
-      "low": 600,
-      "high": 1600,
-      "basis": "clinic",
-      "basis_note": "Canadian fertility clinic register (CARTR)."
-    },
-    {
-      "place": "Ireland and New Zealand",
-      "low": null,
-      "high": null,
-      "text": "a few hundred",
-      "basis": "estimate",
-      "basis_note": "Published estimates."
-    },
-    {
-      "place": "Rest of Europe and Israel",
-      "low": 5000,
-      "high": 15000,
-      "basis": "estimate",
-      "basis_note": "Israeli Ministry of Health figures; published estimates elsewhere."
-    },
-    {
-      "place": "Everywhere else",
-      "low": null,
-      "high": null,
-      "text": "unknown, possibly tens of thousands",
-      "basis": "none",
-      "basis_note": "Most countries publish nothing."
-    }
-  ],
-  "growth": [
-    "The US now has more than seven times as many surrogacy treatments a year as it did in 2004.",
-    "In the UK the number of parental orders has more than quadrupled since 2011.",
-    "In ten years there will probably be at least twice as many people aged 12 to 25 born through surrogacy."
-  ],
-  "caveats": [
-    "The US counts IVF treatments that use a surrogate, not babies born.",
-    "The UK counts court orders, and not every family applies.",
-    "Most countries publish nothing.",
-    "Births across borders can go uncounted in both places.",
-    "Surrogacy using the surrogate's own egg may leave no medical record."
-  ],
-  "method": "Rough estimates of how many people aged 12 to 25 in 2026 were born through surrogacy, grouped by the country where their family lives, not where they were born (a British family whose baby was born in California counts as British). For each country, surrogacy births were added up for the years when today's 12-to-25-year-olds were born (roughly 2001 to 2014), using official records where they exist: US fertility clinic data from the CDC, UK family court statistics, Australian and Canadian fertility reports, and Israeli Ministry of Health figures. Where there were no records, published estimates were used. Caveats stated: the US counts IVF treatments that use a surrogate, not babies born; the UK counts court orders, and not every family applies; most countries publish nothing; cross-border births can go uncounted in both places; surrogacy using the surrogate's own egg may leave no medical record.",
-  "sources": [
-    {
-      "title": "US: CDC National ART Surveillance System (Perkins et al., 2016)",
-      "url": "https://stacks.cdc.gov/view/cdc/160667"
-    },
-    {
-      "title": "US: American Society for Reproductive Medicine, gestational carrier data 2004 to 2023",
-      "url": "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states"
-    },
-    {
-      "title": "UK: Ministry of Justice, Family Court Statistics Quarterly (parental orders)",
-      "url": "https://www.gov.uk/government/statistics/family-court-statistics-quarterly-october-to-december-2025"
-    },
-    {
-      "title": "Canada: CARTR annual report 2025",
-      "url": "https://cfas.ca/_Library/CARTR/2025_CARTR_annual_report_CFAS_2024_Data_.pdf"
-    },
-    {
-      "title": "Australia and New Zealand: ANZARD reports; Department of Home Affairs figures",
-      "url": ""
-    },
-    {
-      "title": "Israel: Ministry of Health data, as reported in published research",
-      "url": ""
-    },
-    {
-      "title": "Global: Hague Conference on Private International Law, Preliminary Document No 10 (2012)",
-      "url": "https://assets.hcch.net/docs/b4114840-8e21-4f34-b054-43fe4c01ab32.pdf"
-    }
-  ]
+  {
+   "place": "Ukraine",
+   "low": 15000,
+   "central": 25000,
+   "high": 40000,
+   "evidence": "Weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "India",
+   "low": 10000,
+   "central": 20000,
+   "high": 35000,
+   "evidence": "Weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "Mexico",
+   "low": 4000,
+   "central": 10000,
+   "high": 30000,
+   "evidence": "Very weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "Russia",
+   "low": 4100,
+   "central": 8000,
+   "high": 20000,
+   "evidence": "Fair: registry undercounts",
+   "evidence_level": "fair"
+  },
+  {
+   "place": "Georgia",
+   "low": 6500,
+   "central": 8000,
+   "high": 10000,
+   "evidence": "Good: official counts",
+   "evidence_level": "good"
+  },
+  {
+   "place": "Kazakhstan, Kyrgyzstan, Armenia and other former Soviet states",
+   "low": 2000,
+   "central": 6000,
+   "high": 15000,
+   "evidence": "Very weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "Colombia, Argentina and other Latin America",
+   "low": 2000,
+   "central": 5000,
+   "high": 15000,
+   "evidence": "Very weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "Greece, Cyprus and other European destinations",
+   "low": 2000,
+   "central": 5000,
+   "high": 10000,
+   "evidence": "Weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "United Kingdom (born in the UK)",
+   "low": 3900,
+   "central": 4500,
+   "high": 5500,
+   "evidence": "Good: court records",
+   "evidence_level": "good"
+  },
+  {
+   "place": "Canada (born in Canada)",
+   "low": 2500,
+   "central": 4200,
+   "high": 6800,
+   "evidence": "Fair",
+   "evidence_level": "fair"
+  },
+  {
+   "place": "Domestic surrogacy elsewhere (e.g. the Netherlands, South Africa, Iran, New Zealand)",
+   "low": 2000,
+   "central": 4000,
+   "high": 10000,
+   "evidence": "Weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "Thailand",
+   "low": 1000,
+   "central": 3000,
+   "high": 6000,
+   "evidence": "Weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "Israel (born in Israel)",
+   "low": 1500,
+   "central": 1600,
+   "high": 2000,
+   "evidence": "Good: ministry data",
+   "evidence_level": "good"
+  },
+  {
+   "place": "Nepal, Cambodia, Laos and other South-East Asia",
+   "low": 500,
+   "central": 1500,
+   "high": 4000,
+   "evidence": "Weak",
+   "evidence_level": "weak"
+  },
+  {
+   "place": "Australia (born in Australia)",
+   "low": 700,
+   "central": 1000,
+   "high": 1400,
+   "evidence": "Good from 2014",
+   "evidence_level": "good"
+  },
+  {
+   "place": "China and other unrecorded births",
+   "low": 5000,
+   "central": 20000,
+   "high": 80000,
+   "evidence": "Very weak",
+   "evidence_level": "weak"
+  }
+ ],
+ "world_total": {
+  "low": 139000,
+  "central": 220000,
+  "high": 404000
+ },
+ "by_age": [
+  {
+   "age": "Under 12",
+   "born": "2015–2026",
+   "worldwide": 129300,
+   "english_speaking": 53300
+  },
+  {
+   "age": "12 to 25",
+   "born": "2001–2014",
+   "worldwide": 74000,
+   "english_speaking": 23300
+  },
+  {
+   "age": "Over 25",
+   "born": "Before 2001",
+   "worldwide": 17100,
+   "english_speaking": 16100
+  }
+ ],
+ "by_age_total": {
+  "worldwide": 220400,
+  "english_speaking": 92700
+ },
+ "english_speaking_families": [
+  {
+   "place": "United States",
+   "all": 72900,
+   "over25": "15,200",
+   "age12to25": "19,000",
+   "under12": "38,600"
+  },
+  {
+   "place": "United Kingdom",
+   "all": 10300,
+   "over25": "700",
+   "age12to25": "2,100",
+   "under12": "7,500"
+  },
+  {
+   "place": "Australia",
+   "all": 5300,
+   "over25": "under 100",
+   "age12to25": "1,200",
+   "under12": "4,100"
+  },
+  {
+   "place": "Canada",
+   "all": 4200,
+   "over25": "200",
+   "age12to25": "1,000",
+   "under12": "3,100"
+  },
+  {
+   "place": "Ireland and New Zealand",
+   "all": 1500,
+   "over25": "–",
+   "age12to25": "–",
+   "under12": "–"
+  },
+  {
+   "place": "Total",
+   "all": 94200,
+   "over25": "16,100",
+   "age12to25": "23,300",
+   "under12": "53,300"
+  }
+ ],
+ "per_year": [
+  {
+   "year": 2000,
+   "births": 1300
+  },
+  {
+   "year": 2012,
+   "births": 8400
+  },
+  {
+   "year": 2025,
+   "births": 11800
+  }
+ ],
+ "key_points": [
+  "About 220,000 people worldwide have been born through surrogacy (plausible range 140,000 to 400,000).",
+  "Most are still children: about 129,000 are under 12, about 74,000 are aged 12 to 25 and about 17,000 are over 25.",
+  "About 94,000 were born in the US (range 76,000 to 113,000). This is the best-measured part of the total.",
+  "About 12,000 people a year are now born through surrogacy worldwide, compared with about 1,300 a year in 2000.",
+  "UK courts made 6,479 parental orders between 1995 and 2025. About 10,000 people in UK families were born through surrogacy, three-quarters of them since 2015.",
+  "About 95,000 of the central estimate rests on records. The rest rests on estimates."
+ ],
+ "method": [
+  "For the world total, people are counted where they were born, so a British child born in California counts as a US birth. This avoids counting the same child twice.",
+  "For English-speaking countries, people are counted where their family lives.",
+  "US: gestational-carrier IVF cycles (CDC 1999–2013, SART 2004–2023) multiplied by infants per cycle, plus estimates for births before 1999 and for traditional surrogacy, which does not appear in clinic data.",
+  "UK: the actual number of parental orders for every year from 1995 to 2025, multiplied by 1.3 (range 1.1 to 2.0) for UK families because not every family applies.",
+  "Canada, Australia, Israel and Georgia: registry and official figures.",
+  "Other countries: a low, central and high total for each, bounded by the few figures that exist.",
+  "The world range is the sum of every line's low values and every line's high values. For English-speaking families a Monte Carlo simulation (20,000 draws) gives the 5th to 95th percentile interval."
+ ],
+ "rejected_figures": [
+  "25,000 births a year in India: it first appeared in a newspaper column and nobody has found the data behind it.",
+  "45,000 children taken abroad from Russia: far above every other source."
+ ],
+ "limitations": [
+  "No direct counts. Every figure is built from records about treatments, court orders, citizenship or birth registration, not about people.",
+  "Traditional surrogacy is mostly invisible.",
+  "Double counting is reduced, not removed.",
+  "Deaths and emigration are ignored. Both are small.",
+  "The destination-country lines are judgements and could be badly wrong, which is why their ranges are wide.",
+  "2026 is a projection.",
+  "The world total is uncertain mostly because of places that keep no records, above all China."
+ ],
+ "purpose": "These numbers are not an argument for or against surrogacy.",
+ "sources": [
+  {
+   "title": "American Society for Reproductive Medicine. Gestational carrier policy in the United States (SART cycle data 2004–2023)",
+   "url": "https://www.asrm.org/advocacy-and-policy/fact-sheets-and-one-pagers/gestational-carrier-policy-in-the-united-states"
+  },
+  {
+   "title": "Perkins KM et al. (2016). Trends and outcomes of gestational surrogacy in the United States. Fertility and Sterility",
+   "url": "https://stacks.cdc.gov/view/cdc/160667"
+  },
+  {
+   "title": "Herweck A et al. (2024). International gestational surrogacy in the United States, 2014–2020. Fertility and Sterility",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38176517/"
+  },
+  {
+   "title": "Axios (2026). Surrogacy goes more mainstream (ASRM figures)",
+   "url": "https://www.axios.com/2026/03/29/surrogacy-popular-numbers"
+  },
+  {
+   "title": "Surrogacy in Canada Online. History of surrogacy (US births 1976–1992)",
+   "url": "https://surrogacy.ca/sco-article/history-of-surrogacy/"
+  },
+  {
+   "title": "Islam D (2018). Outsourcing embryos: an examination of the maternal surrogacy market. Johns Hopkins Studies in Applied Economics No. 99",
+   "url": "https://sites.krieger.jhu.edu/iae/files/2020/01/Outsourcing-Embryos_-An-Examination-of-the-Maternal-Surrogacy-Market_Final_Deepan-Islam-1.pdf"
+  },
+  {
+   "title": "Crawshaw M, Blyth E, van den Akker O (2012). The changing profile of surrogacy in the UK (parental orders 1995–2011)",
+   "url": "https://www.researchgate.net/publication/272123819"
+  },
+  {
+   "title": "SurrogacyUK Working Group (2025). Myth busting and reform 10 years on (parental orders 2012–2025)",
+   "url": "https://surrogacyuk.org/wp-content/uploads/2026/02/SUK-10-Years-On-Report-Jan26.pdf"
+  },
+  {
+   "title": "Brilliant Beginnings. New data from English family court shows 350% growth in surrogacy",
+   "url": "https://brilliantbeginnings.co.uk/new-data-family-court-350-percent-growth-surrogacy/"
+  },
+  {
+   "title": "Gilboa D (2020). Incidence of surrogacy in the USA and Israel. MPRA Paper 101454",
+   "url": "https://mpra.ub.uni-muenchen.de/101454/1/MPRA_paper_101454.pdf"
+  },
+  {
+   "title": "Institute for War and Peace Reporting (2023). Georgia surrogacy births, 2012–2022",
+   "url": "https://iwpr.net/o8q45myk"
+  },
+  {
+   "title": "BEARR Trust. Russian surrogacy births in 2015 (Russian Association of Human Reproduction)",
+   "url": "https://bearr.org/regional-news/russian-ban-on-surrogacy-would-be-disaster-for-infertile-couples/"
+  },
+  {
+   "title": "CNE News (2023). The Russian surrogacy industry is collapsing",
+   "url": "https://cne.news/article/2891-the-russian-surrogacy-industry-is-collapsing"
+  },
+  {
+   "title": "RBC (2023). Demand for surrogacy in Russia has fallen sharply",
+   "url": "https://www.rbc.ru/rbcfreenews/642569fd9a79474fbd27bd38"
+  },
+  {
+   "title": "Center for Genetics and Society (2022). War in Ukraine exacerbates problems with surrogacy industry",
+   "url": "https://www.geneticsandsociety.org/biopolitical-times/war-ukraine-exacerbates-problems-surrogacy-industry"
+  },
+  {
+   "title": "Saravanan S et al. (2019). The legal and moral debate leading to the ban of commercial surrogacy in India",
+   "url": "https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S2594-21662019000300927"
+  },
+  {
+   "title": "Progress Educational Trust. Mexico bans surrogacy for gay couples and foreigners (Tabasco figures)",
+   "url": "https://www.progress.org.uk/mexico-bans-surrogacy-for-gay-couples-and-foreigners/"
+  },
+  {
+   "title": "CNBC (2014). In Thailand's surrogacy industry, profit and a moral quagmire",
+   "url": "https://www.cnbc.com/2014/08/26/in-thailands-surrogacy-industry-profit-and-a-moral-quagmire.html"
+  },
+  {
+   "title": "International Social Service (2025). Legal trends in surrogacy (citing HCCH 2024 on global annual births)",
+   "url": "https://iss-ssi.org/storage/2025/04/LEGAL-TRENDS-IN-SURROGACY_ISS-Report-2025.pdf"
+  },
+  {
+   "title": "Coalition for the Abolition of Surrogate Motherhood. Surrogacy in figures (campaigning source, cited for Georgia and Mexico claims)",
+   "url": "https://abolition-ms.org/en/ressources-en/facts-sheets/thematic-file-surrogacy-in-figures/"
+  },
+  {
+   "title": "Canadian Fertility and Andrology Society. CARTR Plus annual report, 2025",
+   "url": "https://cfas.ca/_Library/CARTR/2025_CARTR_annual_report_CFAS_2024_Data_.pdf"
+  },
+  {
+   "title": "Page Provan (2025–26). Australian surrogacy births in Australia and overseas (Home Affairs and ANZARD data)",
+   "url": "https://pageprovan.com.au/377-australian-babies-born-via-overseas-surrogacy-2025/"
+  },
+  {
+   "title": "Co-Authored (2026). How many of us? Working paper, version 2 (12 December 2026); version 1 (21 November 2026); research note (7 November 2026)",
+   "url": ""
+  }
+ ]
 }
