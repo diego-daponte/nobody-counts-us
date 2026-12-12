@@ -13,7 +13,7 @@
   <header class="hero">
     <p class="kicker">Blind Spot Hackathon 2026 · key phrase: “After the headlines”</p>
     <h1>Nobody Counts Us</h1>
-    <p class="lede">Surrogacy makes the news when a law passes, a ban is announced or a war breaks out. Then the news moves on and the children grow up. No country counts them, and nobody tells them in one place which records about their birth exist.</p>
+    <p class="lede">Surrogacy makes the news when a law passes, a ban is announced or a war breaks out. Then the news moves on and the children grow up. No country counts them, and nobody tells them in one place which records about their birth exist. My estimate is about 220,000 people, most of them still children.</p>
     <p class="lede small">This page does two things: it shows the best available count, and it lists the records a surrogacy-born person can ask for, place by place.</p>
     <nav aria-label="On this page">
       <a href="#headlines">After the headlines</a>
@@ -38,18 +38,31 @@
       <h2 id="h-count">2. The count</h2>
       <p id="count-population"></p>
       <div id="count-tiles" class="tiles"></div>
-      <h3>Estimated range by where the family lives</h3>
-      <div id="count-chart" class="chart" role="table" aria-label="Estimated number of surrogacy-born people aged 12 to 25, by place"></div>
+      <ul id="count-points"></ul>
+
+      <h3>Most are still children</h3>
+      <div id="age-chart" class="chart" aria-label="Estimated number of surrogacy-born people by age in 2026"></div>
+
+      <h3>Where they were born</h3>
+      <div id="count-chart" class="chart" role="table" aria-label="Estimated number of people born through surrogacy, by place of birth"></div>
       <p class="legend" id="count-legend"></p>
+
+      <h3>Families in English-speaking countries</h3>
+      <div class="table-wrap"><table id="family-table"></table></div>
+      <p class="legend" id="family-note"></p>
+
       <details>
         <summary>How the estimate was made, and what is wrong with it</summary>
-        <p id="count-method"></p>
+        <h4>Method</h4>
+        <ul id="count-method"></ul>
+        <h4>Figures I decided not to use</h4>
+        <ul id="count-rejected"></ul>
+        <h4>Limitations</h4>
         <ul id="count-caveats"></ul>
-        <h4>What is changing</h4>
-        <ul id="count-growth"></ul>
         <h4>Sources</h4>
         <ul id="count-sources"></ul>
       </details>
+      <p class="legend" id="count-paper"></p>
       <p class="download">Open data: <a href="data/counts.json">counts.json</a></p>
     </section>
 
@@ -86,7 +99,7 @@
       <h2 id="h-why">Why this matters</h2>
       <p>I’m Diego. I was born through surrogacy in California and grew up in London. When I searched for information about people like me, I found three piles: agencies, lawyers and clinics, and campaigners. All of it was written by adults, for adults.</p>
       <p>Knowing where you come from is treated as a right in the UN Convention on the Rights of the Child (articles 7 and 8). But the decisions about what gets recorded are made before the child can speak. The records end up in courts, birth registries, clinics and agencies, often in two countries, with different rules and different ages for asking.</p>
-      <p>This is a small group next to climate change or pandemics. I think it still matters, for three reasons: it affects each person deeply, it is growing fast, and the fix is cheap, because the fix is information.</p>
+      <p>About 220,000 people is a small group next to climate change or pandemics. I think it still matters, for three reasons: it affects each person deeply, it is growing fast (about 12,000 births a year now, against about 1,300 in 2000), and the fix is cheap, because the fix is information. Almost three in five are under 12, so most of the people who will need these answers have not asked yet.</p>
 
       <h2 id="who">Who else is working on it</h2>
       <p>In summer 2026 I spent five weeks logging every organisation, book, paper and policy I could find, and what each one offers. I found help for parents, agencies and lawyers, and almost nothing written by or for the young people themselves.</p>
@@ -103,7 +116,7 @@
         <li>Only four places are fully reviewed by a lawyer (Scotland, Jersey, California and Italy), and England and Wales is reviewed with parts still being checked. The other US states, all of Australia, Northern Ireland, Guernsey and the Isle of Man are not reviewed yet. Each entry says so.</li>
         <li>Five US states where surrogacy is not permitted have only a short entry.</li>
         <li>The legal entries come from my Co-Authored legal map, which lawyers reviewed as whole pages. It does not yet cite a source for every line.</li>
-        <li>The count is an estimate with wide ranges. For most of the world there is no data at all.</li>
+        <li>The count is an estimate, not a count: about 220,000, with a range from 140,000 to 400,000. Less than half of it rests on records.</li>
         <li>Nobody born through surrogacy has tested this tool yet apart from me.</li>
         <li>It is in English only.</li>
         <li>It cannot give legal advice, and it cannot tell you what is in your own file.</li>

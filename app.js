@@ -61,24 +61,30 @@ function renderHeadlines(data) {
 
 // ---------- part 2: the count ----------
 
-// Words and colours for how each number was reached.
-var BASIS = {
-  official: { label: "official reports", cls: "ok" },
-  court: { label: "court orders", cls: "warn" },
-  clinic: { label: "clinic data", cls: "warn" },
-  estimate: { label: "estimate", cls: "warn" },
-  none: { label: "no data", cls: "bad" }
+// Words and colours for how strong the evidence behind a number is.
+var EVIDENCE = {
+  good: "ok",
+  fair: "warn",
+  weak: "bad"
 };
 
+// Fill a <ul> with plain text items.
+function fillList(id, items) {
+  var ul = document.getElementById(id);
+  items.forEach(function (text) { ul.appendChild(el("li", null, text)); });
+}
+
 function renderCount(data) {
+  var h = data.headline;
   document.getElementById("count-population").textContent = data.population;
 
-  // Three headline tiles.
+  // Four headline tiles.
   var tiles = document.getElementById("count-tiles");
   [
-    [String(data.headline.countries_that_count_them), "countries that count people born through surrogacy"],
-    [data.headline.english_speaking, "aged 12 to 25 in English-speaking countries (estimate)"],
-    [data.headline.worldwide, "aged 12 to 25 worldwide (estimate)"]
+    [String(h.countries_that_count_them), "countries that count people born through surrogacy"],
+    ["about " + num(h.world_central), "people born through surrogacy worldwide, at every age (range " + num(h.world_low) + " to " + num(h.world_high) + ")"],
+    ["about " + num(h.per_year_now) + " a year", "born through surrogacy now, up from about " + num(h.per_year_2000) + " a year in 2000"],
+    ["about " + num(h.resting_on_records), "of the total rests on records. The rest rests on estimates"]
   ].forEach(function (t) {
     var tile = el("div", "tile");
     tile.appendChild(el("div", "big", t[0]));
@@ -86,44 +92,76 @@ function renderCount(data) {
     tiles.appendChild(tile);
   });
 
-  // The range chart. The scale runs from 0 to the largest "high" value.
+  // Age chart: three bars, sized against the largest group.
+  var ageBox = document.getElementById("age-chart");
+  var ageMax = 0;
+  data.by_age.forEach(function (a) { if (a.worldwide > ageMax) ageMax = a.worldwide; });
+  data.by_age.forEach(function (a) {
+    var row = el("div", "row");
+    row.appendChild(el("div", "place", a.age + " (born " + a.born.toLowerCase() + ")"));
+    var track = el("div", "track");
+    var bar = el("div", "bar");
+    bar.style.left = "0";
+    bar.style.width = (a.worldwide / ageMax * 100) + "%";
+    track.appendChild(bar);
+    row.appendChild(track);
+    row.appendChild(el("div", "val", "about " + num(a.worldwide) + " worldwide"));
+    row.appendChild(el("div", "note", "of whom about " + num(a.english_speaking) + " are in families in English-speaking countries"));
+    ageBox.appendChild(row);
+  });
+
+  // World chart: one row per place of birth, low to high, with a mark at the central estimate.
   var max = 0;
-  data.rows.forEach(function (r) { if (r.high && r.high > max) max = r.high; });
+  data.world_by_birthplace.forEach(function (r) { if (r.high > max) max = r.high; });
   var chart = document.getElementById("count-chart");
-  data.rows.forEach(function (r) {
+  data.world_by_birthplace.forEach(function (r) {
     var row = el("div", "row");
     row.setAttribute("role", "row");
     var head = el("div", "place", r.place);
-    var b = BASIS[r.basis] || BASIS.estimate;
-    head.appendChild(el("span", "badge " + b.cls, b.label));
+    head.appendChild(el("span", "badge " + (EVIDENCE[r.evidence_level] || "bad"), r.evidence));
     row.appendChild(head);
-
     var track = el("div", "track");
-    if (r.low !== null && r.high !== null) {
-      var bar = el("div", "bar");
-      bar.style.left = (r.low / max * 100) + "%";
-      bar.style.width = ((r.high - r.low) / max * 100) + "%";
-      track.appendChild(bar);
-      row.appendChild(track);
-      row.appendChild(el("div", "val", num(r.low) + " to " + num(r.high)));
-    } else {
-      track.className = "track nodata";
-      row.appendChild(track);
-      row.appendChild(el("div", "val", r.text));
-    }
-    row.appendChild(el("div", "note", r.basis_note));
+    var bar = el("div", "bar");
+    bar.style.left = (r.low / max * 100) + "%";
+    bar.style.width = ((r.high - r.low) / max * 100) + "%";
+    track.appendChild(bar);
+    var mark = el("div", "mark");
+    mark.style.left = (r.central / max * 100) + "%";
+    track.appendChild(mark);
+    row.appendChild(track);
+    row.appendChild(el("div", "val", "about " + num(r.central) + " (range " + num(r.low) + " to " + num(r.high) + ")"));
     chart.appendChild(row);
   });
   document.getElementById("count-legend").textContent =
-    "Each bar runs from the low estimate to the high estimate. The scale ends at " + num(max) +
-    ". A striped bar means there is no number to draw.";
+    "Each bar runs from the low estimate to the high estimate, and the dark line marks the central estimate. The scale ends at " +
+    num(max) + ". World total: about " + num(data.world_total.central) + " (range " + num(data.world_total.low) + " to " +
+    num(data.world_total.high) + "). People are counted where they were born.";
 
-  // Method, caveats, growth and sources.
-  document.getElementById("count-method").textContent = data.method;
-  [["count-caveats", data.caveats], ["count-growth", data.growth]].forEach(function (pair) {
-    var ul = document.getElementById(pair[0]);
-    pair[1].forEach(function (text) { ul.appendChild(el("li", null, text)); });
+  // Table: families in English-speaking countries, by age.
+  var table = document.getElementById("family-table");
+  var headRow = el("tr");
+  ["Where the family lives", "All ages", "Over 25", "12 to 25", "Under 12"].forEach(function (t) {
+    headRow.appendChild(el("th", null, t));
   });
+  table.appendChild(headRow);
+  data.english_speaking_families.forEach(function (f) {
+    var tr = el("tr");
+    tr.appendChild(el("td", null, f.place));
+    [num(f.all), f.over25, f.age12to25, f.under12].forEach(function (v) {
+      tr.appendChild(el("td", "num", String(v)));
+    });
+    table.appendChild(tr);
+  });
+  document.getElementById("family-note").textContent =
+    "Here people are counted where their family lives, so a British child born in California counts as British. The simulation interval for the total is " +
+    num(h.english_speaking_low) + " to " + num(h.english_speaking_high) + ".";
+
+  // Key points, method, rejected figures, limitations and sources.
+  fillList("count-points", data.key_points);
+  fillList("count-method", data.method);
+  fillList("count-rejected", data.rejected_figures);
+  fillList("count-caveats", data.limitations);
+  document.getElementById("count-paper").textContent = "Source: " + data.source_paper + " " + data.purpose;
   var src = document.getElementById("count-sources");
   data.sources.forEach(function (s) {
     var li = el("li");
@@ -133,7 +171,7 @@ function renderCount(data) {
       a.rel = "noopener";
       li.appendChild(a);
     } else {
-      li.textContent = s.title + " (no link)";
+      li.textContent = s.title;
     }
     src.appendChild(li);
   });

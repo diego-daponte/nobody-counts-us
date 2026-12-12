@@ -16,7 +16,7 @@ Surrogacy reaches the headlines when a law passes, a ban is announced or a war b
 
 Knowing where you come from is treated as a right in the UN Convention on the Rights of the Child (articles 7 and 8). For people born through surrogacy, the decisions about what is recorded are made before they can speak, and the records end up in different places with different rules.
 
-My estimate is that tens of thousands of people aged 12 to 25 were born through surrogacy, around 20,000 of them in English-speaking countries. No country counts them. The group is growing: the UK now makes more than four times as many parental orders a year as in 2011.
+My estimate is that about 220,000 people worldwide have been born through surrogacy (plausible range 140,000 to 400,000). About 129,000 are under 12, about 74,000 are aged 12 to 25 and about 17,000 are over 25. No country counts them. The group is growing: about 12,000 are born each year now, compared with about 1,300 a year in 2000.
 
 It is a small group compared with the biggest problems in the world. I think it still matters because it affects each person deeply, it is growing, and the fix is cheap: the fix is information.
 
@@ -38,7 +38,7 @@ Next step: add one place at a time, each checked by a lawyer before it is marked
 ## What it does
 
 1. **After the headlines.** Three moments when surrogacy was front-page news, and what was left unanswered for the children.
-2. **The count.** Estimated numbers of surrogacy-born people aged 12 to 25 by where the family lives, with low and high ranges and a label for how each number was reached.
+2. **The count.** An estimate of everyone born through surrogacy, at every age: by place of birth with low, central and high values and a label for how strong the evidence is; by age; and for families in English-speaking countries. The method, the figures I rejected, the limitations and 22 sources are on the page.
 3. **The records.** Choose where you were born and where your family lives. See which records exist, who holds them, the age you can ask, how to ask, and whether a lawyer has reviewed the entry.
 4. **What we don't know yet.** A table of every gap in the data.
 
@@ -48,7 +48,7 @@ Next step: add one place at a time, each checked by a lawyer before it is marked
 - Only four places are fully reviewed by a lawyer (Scotland, Jersey, California, Italy). England and Wales is reviewed with parts still being checked. The rest are checked against public sources only, and each entry says so.
 - Five US states where surrogacy is not permitted have only a short entry.
 - The legal entries were reviewed by lawyers as whole pages. They do not yet cite a source for every line.
-- The count is an estimate with wide ranges. For most of the world there is no data.
+- The count is an estimate with wide ranges. About 95,000 of the 220,000 rests on records; the rest rests on estimates, and the largest uncertainty is countries that keep no records.
 - Nobody born through surrogacy has tested it yet apart from me.
 - English only.
 - It is information, not legal advice.
@@ -71,7 +71,7 @@ It is a static site with no build step.
 | `styles.css` | The styling |
 | `app.js` | Builds the page from the data files |
 | `data/headlines.json` | The three headlines, with sources |
-| `data/counts.json` | The estimate by place, with method, caveats and sources |
+| `data/counts.json` | The estimate by place of birth and by age, with method, limitations and sources |
 | `data/records.json` | The records by place, with review status and open questions |
 
 ## The data
@@ -86,7 +86,7 @@ The page stores nothing and sends nothing. There are no cookies, no analytics an
 
 **AI tools.** The code, the data files and the first drafts of the text were written by Claude (Anthropic), used in the Claude desktop app on a parent's account. I directed the work, chose what to build, checked it against my sources and edited the text. The demo video is recorded by me. A log of what was asked and what was kept is in `AI_LOG.md`.
 
-**Earlier work.** The research behind the data was done for my project Co-Authored (co-authored.org, in private beta) between July and December 2026: a legal map of surrogacy records, reviewed in part by lawyers, and an estimate of how many surrogacy-born young people there are. I declared this to the organisers on 1 December 2026 and they approved its use on 10 December 2026. No code existed before kickoff.
+**Earlier work.** The research behind the data was done for my project Co-Authored (co-authored.org, in private beta) between July and December 2026: a legal map of surrogacy records, reviewed in part by lawyers, and an estimate of how many people have been born through surrogacy (working paper, version 2, 12 December 2026). I declared this to the organisers on 1 December 2026 and they approved its use on 10 December 2026. No code existed before kickoff.
 
 **Planning.** Before the event I prepared a plan with help from my father and Claude. This was declared in the same email.
 

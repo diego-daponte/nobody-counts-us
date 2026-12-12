@@ -12,5 +12,6 @@ Tool: Claude (Anthropic), in the Claude desktop app, on a parent's account. All 
 | Sat 12 Dec, 21:15 | Write the page (HTML, CSS, JavaScript), the README and this log. | (Diego: fill in what you changed after your review.) |
 | Sat 12 Dec, 21:50 | Create the public repository, upload the files and switch on GitHub Pages. Draft the form answers and the video script. | (Diego: fill in.) |
 | Sat 12 Dec, 22:15 | Extend the records from five places to every place on my Co-Authored legal map (66 places), keeping each place's review status. | (Diego: fill in.) |
+| Sat 12 Dec, 22:50 | Replace the count with the all-ages estimate from version 2 of my working paper (about 220,000 worldwide), with its sources. | (Diego: fill in.) |
 
 Add a line each time the tool is used again.
