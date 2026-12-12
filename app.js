@@ -469,16 +469,21 @@ function watchSections() {
     links[a.getAttribute("href").slice(1)] = a;
   });
   var bar = document.querySelector(".topnav .wrap");
+  function clearMarks() {
+    Object.keys(links).forEach(function (id) { links[id].removeAttribute("aria-current"); });
+  }
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
+      if (!entry.isIntersecting) { return; }
+      clearMarks();
       var link = links[entry.target.id];
-      if (!entry.isIntersecting || !link) { return; }
-      Object.keys(links).forEach(function (id) { links[id].removeAttribute("aria-current"); });
+      if (!link) { bar.scrollLeft = 0; return; } // back at the top of the page
       link.setAttribute("aria-current", "true");
-      // On a phone the bar scrolls sideways, so keep the marked link in view.
-      bar.scrollLeft = link.offsetLeft - bar.offsetLeft - 16;
+      // On a phone the bar scrolls sideways, so bring the marked link to the middle.
+      bar.scrollLeft = link.offsetLeft - bar.offsetLeft - (bar.clientWidth - link.offsetWidth) / 2;
     });
   }, { rootMargin: "-15% 0px -75% 0px" });
+  observer.observe(document.querySelector("header.hero"));
   Object.keys(links).forEach(function (id) {
     var section = document.getElementById(id);
     if (section) { observer.observe(section); }

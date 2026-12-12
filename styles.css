@@ -81,10 +81,10 @@ header.hero :focus-visible { outline-color: var(--hero-accent); }
 /* ---------- Sticky section links ---------- */
 /* A dark bar that continues the top band, so the links stand out on the light page. */
 .topnav { position: sticky; top: 0; z-index: 10; background: var(--hero-bg); border-top: 1px solid var(--hero-line); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
-.topnav .wrap { display: flex; gap: 6px; padding-top: 8px; padding-bottom: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.topnav .wrap { display: flex; gap: 2px; padding-top: 8px; padding-bottom: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .topnav .wrap::-webkit-scrollbar { display: none; }
 .topnav a {
-  flex: none; padding: 8px 14px; border-radius: 999px; font-size: 0.95rem; font-weight: 600; white-space: nowrap;
+  flex: none; padding: 8px 10px; border-radius: 999px; font-size: 0.92rem; font-weight: 600; white-space: nowrap;
   text-decoration: none; color: var(--hero-ink); border: 1px solid transparent;
 }
 .topnav a:hover, .topnav a:focus { border-color: var(--hero-muted); }
