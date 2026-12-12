@@ -144,8 +144,16 @@ function renderCount(data) {
 var REVIEW = {
   "reviewed": { label: "Reviewed by a lawyer", cls: "ok" },
   "reviewed-partly": { label: "Reviewed, parts being checked", cls: "warn" },
+  "short-entry": { label: "Short entry only", cls: "warn" },
   "not-reviewed": { label: "Not reviewed yet", cls: "bad" }
 };
+
+// How to show the "age you can ask" value from the data.
+function ageText(value) {
+  if (typeof value === "number") return "From " + value;
+  if (value === "none-set") return "No minimum age is set";
+  return "unknown";
+}
 
 var OTHER = "__other__";
 
@@ -156,10 +164,17 @@ function fillSelects(data) {
     var first = el("option", null, "Choose a place");
     first.value = "";
     select.appendChild(first);
+    // Group the places by country so the long list is easy to scan.
+    var groups = {};
     data.jurisdictions.forEach(function (j) {
-      var opt = el("option", null, j.jurisdiction + " (" + j.country + ")");
+      if (!groups[j.country]) {
+        groups[j.country] = el("optgroup");
+        groups[j.country].label = j.country;
+        select.appendChild(groups[j.country]);
+      }
+      var opt = el("option", null, j.jurisdiction);
       opt.value = j.jurisdiction;
-      select.appendChild(opt);
+      groups[j.country].appendChild(opt);
     });
     var other = el("option", null, "Somewhere else");
     other.value = OTHER;
@@ -193,17 +208,25 @@ function placeCard(j, roleText, showElsewhereNote) {
   review.appendChild(document.createTextNode(" " + j.review_note + " Last checked: " + j.last_checked + "."));
   card.appendChild(review);
 
+  if (j.legal_position) {
+    card.appendChild(el("h4", null, "Where the law stands"));
+    card.appendChild(el("p", null, j.legal_position));
+  }
+
   card.appendChild(el("h4", null, "Who decided who your legal parents are"));
   card.appendChild(el("p", null, j.who_decides_parenthood));
 
   card.appendChild(el("h4", null, "Records that may exist about your birth"));
+  if (!j.records.length) {
+    card.appendChild(el("p", "empty", "No records are listed for this place yet."));
+  }
   j.records.forEach(function (r) {
     var rec = el("div", "record");
     rec.appendChild(el("h4", null, r.name));
     var dl = el("dl");
     addLine(dl, "What it shows", r.what_it_shows);
     addLine(dl, "Who holds it", r.held_by);
-    addLine(dl, "Age you can ask", isUnknown(r.age_you_can_ask) ? "unknown" : "From " + r.age_you_can_ask, "age");
+    addLine(dl, "Age you can ask", ageText(r.age_you_can_ask), "age");
     addLine(dl, "How to ask", r.how_to_ask);
     if (r.conditions) addLine(dl, "Conditions", r.conditions);
     rec.appendChild(dl);
@@ -265,47 +288,67 @@ function showResults(data) {
 // ---------- part 4: what we don't know yet ----------
 
 function renderGaps(data) {
+  // Count the gaps for one place.
+  function count(j) {
+    return {
+      records: j.records.length,
+      age: j.records.filter(function (r) { return isUnknown(r.age_you_can_ask); }).length,
+      how: j.records.filter(function (r) { return isUnknown(r.how_to_ask); }).length,
+      open: j.unknowns.length
+    };
+  }
+
+  // Add the numbers up by country.
+  var byCountry = {};
+  var order = [];
+  var total = { places: 0, reviewed: 0, records: 0, age: 0, how: 0 };
+  data.jurisdictions.forEach(function (j) {
+    if (!byCountry[j.country]) {
+      byCountry[j.country] = { places: 0, reviewed: 0, records: 0, age: 0, how: 0, open: 0 };
+      order.push(j.country);
+    }
+    var c = count(j);
+    var g = byCountry[j.country];
+    g.places += 1; g.records += c.records; g.age += c.age; g.how += c.how; g.open += c.open;
+    total.places += 1; total.records += c.records; total.age += c.age; total.how += c.how;
+    if (j.review_status === "reviewed") { g.reviewed += 1; total.reviewed += 1; }
+  });
+
+  // Summary table: one row per country.
   var table = document.getElementById("gaps-table");
   var headRow = el("tr");
-  ["Place", "Review", "Records listed", "Age to ask not known", "How to ask not known", "Open questions"].forEach(function (h) {
+  ["Country", "Places", "Fully reviewed by a lawyer", "Records listed", "Age to ask not known", "How to ask not known", "Open questions"].forEach(function (h) {
     headRow.appendChild(el("th", null, h));
   });
   table.appendChild(headRow);
-
-  var totals = { records: 0, age: 0, how: 0, open: 0, reviewed: 0 };
-  var list = document.getElementById("gaps-list");
-
-  data.jurisdictions.forEach(function (j) {
-    var ageUnknown = j.records.filter(function (r) { return isUnknown(r.age_you_can_ask); }).length;
-    var howUnknown = j.records.filter(function (r) { return isUnknown(r.how_to_ask); }).length;
-    totals.records += j.records.length;
-    totals.age += ageUnknown;
-    totals.how += howUnknown;
-    totals.open += j.unknowns.length;
-    if (j.review_status === "reviewed") totals.reviewed += 1;
-
+  order.forEach(function (name) {
+    var g = byCountry[name];
     var tr = el("tr");
-    tr.appendChild(el("td", null, j.jurisdiction));
-    var rv = REVIEW[j.review_status] || REVIEW["not-reviewed"];
-    var tdR = el("td");
-    tdR.appendChild(el("span", "badge " + rv.cls, rv.label));
-    tr.appendChild(tdR);
-    tr.appendChild(el("td", "num", String(j.records.length)));
-    tr.appendChild(el("td", "num", String(ageUnknown)));
-    tr.appendChild(el("td", "num", String(howUnknown)));
-    tr.appendChild(el("td", "num", String(j.unknowns.length)));
+    tr.appendChild(el("td", null, name));
+    [g.places, g.reviewed + " of " + g.places, g.records, g.age, g.how, g.open].forEach(function (v) {
+      tr.appendChild(el("td", "num", String(v)));
+    });
     table.appendChild(tr);
+  });
 
-    list.appendChild(el("h4", null, j.jurisdiction));
+  // Detail: every place, with its review badge and open questions.
+  var list = document.getElementById("gaps-list");
+  data.jurisdictions.forEach(function (j) {
+    var c = count(j);
+    var rv = REVIEW[j.review_status] || REVIEW["not-reviewed"];
+    var h = el("h4", null, j.jurisdiction + " (" + j.country + ") ");
+    h.appendChild(el("span", "badge " + rv.cls, rv.label));
+    list.appendChild(h);
+    list.appendChild(el("p", "srcs", c.records + " records listed; age not known for " + c.age + "; how to ask not known for " + c.how + "."));
     var ul = el("ul");
     j.unknowns.forEach(function (u) { ul.appendChild(el("li", null, u)); });
     list.appendChild(ul);
   });
 
   document.getElementById("gaps-summary").textContent =
-    data.jurisdictions.length + " places covered, " + totals.reviewed + " fully reviewed by a lawyer. " +
-    totals.records + " records listed. For " + totals.age + " of them the age you can ask is not known, and for " +
-    totals.how + " the way to ask is not known. Not covered at all: " + data.not_covered;
+    total.places + " places covered. " + total.reviewed + " of them are fully reviewed by a lawyer; the rest are checked against public sources or still being checked. " +
+    total.records + " records listed. For " + total.age + " of them the age you can ask is not known, and for " +
+    total.how + " the way to ask is not known. Not covered at all: " + data.not_covered;
 }
 
 // ---------- start ----------

@@ -31,7 +31,7 @@ In summer 2026 I spent five weeks logging every organisation, book, paper and po
 
 ## Why 24 hours is enough, and the next step
 
-The tool is three small data files and one page that reads them. Five places done carefully is a complete first version.
+The tool is three data files and one page that reads them. The facts come from the legal map I had already researched, so the 24 hours went on turning it into open data, building the finder, and showing honestly which parts are checked and which are not.
 
 Next step: add one place at a time, each checked by a lawyer before it is marked as reviewed, and add a source to every line.
 
@@ -44,8 +44,9 @@ Next step: add one place at a time, each checked by a lawyer before it is marked
 
 ## What it cannot do yet
 
-- It covers five places: England and Wales, Scotland, Northern Ireland, California and Italy. Everywhere else is missing.
-- Northern Ireland has not been reviewed by a lawyer yet. Parts of England and Wales are still being checked.
+- It covers 66 places: England and Wales, Scotland, Northern Ireland, Jersey, Guernsey and the Isle of Man; all 50 US states and Washington DC; Italy; and Australia's eight states and territories. Every other country is missing.
+- Only four places are fully reviewed by a lawyer (Scotland, Jersey, California, Italy). England and Wales is reviewed with parts still being checked. The rest are checked against public sources only, and each entry says so.
+- Five US states where surrogacy is not permitted have only a short entry.
 - The legal entries were reviewed by lawyers as whole pages. They do not yet cite a source for every line.
 - The count is an estimate with wide ranges. For most of the world there is no data.
 - Nobody born through surrogacy has tested it yet apart from me.
@@ -75,7 +76,7 @@ It is a static site with no build step.
 
 ## The data
 
-Each place in `records.json` has: a review status, the date it was last checked, who decided legal parenthood, a list of records (what it shows, who holds it, the age you can ask, how to ask, conditions, caveats), a note for people born in another country, what might change, and a list of open questions. A value that is not known is written as `"unknown"` and shown on the page as "Not known yet". It is never left out or guessed.
+Each place in `records.json` has: a review status, the date it was last checked, who decided legal parenthood, where the law stands, a list of records (what it shows, who holds it, the age you can ask, how to ask, conditions, caveats), a note for people born in another country, what might change, and a list of open questions. A value that is not known is written as `"unknown"` and shown on the page as "Not known yet". It is never left out or guessed.
 
 ## Privacy
 
