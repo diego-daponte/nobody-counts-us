@@ -40,15 +40,15 @@ Next step: add one place at a time, each checked by a lawyer before it is marked
 ## What it does
 
 1. **After the headlines.** Three moments when surrogacy was front-page news, and what was left unanswered for the children.
-2. **The count.** An estimate of everyone born through surrogacy, at every age: by place of birth with low, central and high values and a label for how strong the evidence is; by age; and for families in English-speaking countries. The method, the figures I rejected, the limitations and 22 sources are on the page.
-3. **The records.** Choose where you were born and where your family lives. See which records exist, who holds them, the age you can ask, how to ask, and whether a lawyer has reviewed the entry.
+2. **The count.** An estimate of everyone born through surrogacy, at every age: by place of birth with low, central and high values and a label for how strong the evidence is; by age; and for families in English-speaking countries. The method, the figures I rejected, the limitations and 23 sources are on the page.
+3. **The records.** Choose where you were born and where your family lives. See which records exist and, where known, who holds them, the age you can ask and how to ask. Each entry says whether a lawyer has reviewed it.
 4. **What we don't know yet.** A table of every gap in the data.
 
 ## What it cannot do yet
 
 - It covers 66 places: England and Wales, Scotland, Northern Ireland, Jersey, Guernsey and the Isle of Man; all 50 US states and Washington DC; Italy; and Australia's eight states and territories. Every other country is missing.
 - Only four places are fully reviewed by a lawyer (Scotland, Jersey, California, Italy). England and Wales is reviewed with parts still being checked. The rest are checked against public sources only, and each entry says so.
-- Five US states where surrogacy is not permitted have only a short entry.
+- Five US states have only a short entry.
 - The legal entries were reviewed by lawyers as whole pages. They do not yet cite a source for every line.
 - The count is an estimate with wide ranges. About 95,000 of the 220,000 rests on records; the rest rests on estimates, and the largest uncertainty is countries that keep no records.
 - Nobody born through surrogacy has tested it yet apart from me.
@@ -79,7 +79,7 @@ It is a static site with no build step.
 
 ## The data
 
-Each place in `records.json` has: a review status, the date it was last checked, who decided legal parenthood, where the law stands, a list of records (what it shows, who holds it, the age you can ask, how to ask, conditions, caveats), a note for people born in another country, what might change, and a list of open questions. A value that is not known is written as `"unknown"` and shown on the page as "Not known yet". It is never left out or guessed.
+Each place in `records.json` has: a review status, the date it was last checked, who decided legal parenthood, where the law stands, a list of records (what it shows, who holds it, the age you can ask, how to ask, conditions, caveats), a note about crossing a border, what might change, and a list of open questions. Most of those notes are about being born abroad; the US ones are about the opposite case (born in the US, family abroad), and `note_direction` at the top of the file says so, so the page puts each note under the right heading. A value that is not known is written as `"unknown"` and shown on the page as "Not known yet". It is never left out or guessed.
 
 ## Privacy
 

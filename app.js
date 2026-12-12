@@ -5,7 +5,7 @@
 "use strict";
 
 // Change this number whenever the data files change.
-var DATA_VERSION = 5;
+var DATA_VERSION = 6;
 
 // ---------- small helpers ----------
 
@@ -115,6 +115,13 @@ function renderCount(data) {
     ageBox.appendChild(row);
   });
 
+  // Add up one column of the birthplace rows, to show how the rounded total was reached.
+  function sumOf(key) {
+    var total = 0;
+    data.world_by_birthplace.forEach(function (r) { total += r[key]; });
+    return total;
+  }
+
   // World chart: one row per place of birth, low to high, with a mark at the central estimate.
   var max = 0;
   data.world_by_birthplace.forEach(function (r) { if (r.high > max) max = r.high; });
@@ -148,7 +155,9 @@ function renderCount(data) {
   });
   document.getElementById("count-legend").textContent =
     "Each bar runs from the low estimate to the high estimate, and the dark line marks the central estimate. World total: about " + num(data.world_total.central) + " (range " + num(data.world_total.low) + " to " +
-    num(data.world_total.high) + "). People are counted where they were born.";
+    num(data.world_total.high) + "). The rows are rounded one by one, so they add up to " + num(sumOf("low")) + ", " + num(sumOf("central")) +
+    " and " + num(sumOf("high")) + ". Elsewhere on this page the range is rounded again, to " + num(h.world_low) + " to " + num(h.world_high) +
+    ". People are counted where they were born.";
 
   // Table: families in English-speaking countries, by age.
   var table = document.getElementById("family-table");
@@ -165,9 +174,14 @@ function renderCount(data) {
     });
     table.appendChild(tr);
   });
+  var ageColumns = 0;
+  data.by_age.forEach(function (a) { ageColumns += a.english_speaking; });
+  var familyTotal = 0;
+  data.english_speaking_families.forEach(function (f) { if (f.place === "Total") familyTotal = f.all; });
   document.getElementById("family-note").textContent =
     "Here people are counted where their family lives, so a British child born in California counts as British. The simulation interval for the total is " +
-    num(h.english_speaking_low) + " to " + num(h.english_speaking_high) + ".";
+    num(h.english_speaking_low) + " to " + num(h.english_speaking_high) + ". Ireland and New Zealand are not split by age, so the age columns add up to about " +
+    num(ageColumns) + ", not " + num(familyTotal) + ". Each figure is rounded on its own, so a row can differ from the sum of its age columns by about 100.";
 
   // Key points, method, rejected figures, limitations and sources.
   fillList("count-points", data.key_points);
@@ -204,6 +218,15 @@ function ageText(value) {
   if (typeof value === "number") return "From " + value;
   if (value === "none-set") return "No minimum age is set";
   return "unknown";
+}
+
+// A short warning to show beside an age, so that nobody reads it as settled
+// when the entry has a note (for example "being checked") or conditions.
+function ageQualifier(record) {
+  if (isUnknown(record.age_you_can_ask)) return "";
+  if (record.caveat) return "see note";
+  if (record.conditions) return "conditions apply";
+  return "";
 }
 
 var OTHER = "__other__";
@@ -248,7 +271,9 @@ function addLine(dl, label, value, extraClass) {
 }
 
 // Build the card for one place.
-function placeCard(j, roleText, showElsewhereNote) {
+// role is "born", "lives" or "both". otherCountry is true when the other place
+// is in a different country, or is "Somewhere else".
+function placeCard(j, roleText, role, otherCountry, data) {
   var card = el("article", "place-card");
   card.appendChild(el("p", "role", roleText));
   card.appendChild(el("h3", null, j.jurisdiction + ", " + j.country));
@@ -280,12 +305,16 @@ function placeCard(j, roleText, showElsewhereNote) {
     var summary = el("summary");
     summary.appendChild(el("span", "rname", r.name));
     var known = !isUnknown(r.age_you_can_ask);
-    summary.appendChild(el("span", "chip " + (known ? "known" : "unknownchip"), known ? ageText(r.age_you_can_ask) : "Age not known yet"));
+    var qualifier = ageQualifier(r);
+    var ageLabel = ageText(r.age_you_can_ask) + (qualifier ? " · " + qualifier : "");
+    // Green only when the age has no note. Amber when a note says it is being checked or limited.
+    var chipClass = !known ? "unknownchip" : (r.caveat ? "qualified" : "known");
+    summary.appendChild(el("span", "chip " + chipClass, known ? ageLabel : "Age not known yet"));
     rec.appendChild(summary);
     var dl = el("dl");
     addLine(dl, "What it shows", r.what_it_shows);
     addLine(dl, "Who holds it", r.held_by);
-    addLine(dl, "Age you can ask", ageText(r.age_you_can_ask), "age");
+    addLine(dl, "Age you can ask", known ? ageLabel : ageText(r.age_you_can_ask), "age");
     addLine(dl, "How to ask", r.how_to_ask);
     if (r.conditions) addLine(dl, "Conditions", r.conditions);
     rec.appendChild(dl);
@@ -293,9 +322,25 @@ function placeCard(j, roleText, showElsewhereNote) {
     card.appendChild(rec);
   });
 
-  if (showElsewhereNote && j.born_elsewhere_note) {
-    card.appendChild(el("h4", null, "If you were born in a different country"));
-    card.appendChild(el("p", null, j.born_elsewhere_note));
+  // Most notes are about being born abroad. A few (the US ones) are about the
+  // opposite case: born here, family abroad. The data file says which.
+  var direction = (data.note_direction && data.note_direction[j.country]) || "born-abroad";
+  if (otherCountry && j.born_elsewhere_note) {
+    if (role === "lives" && direction === "born-abroad") {
+      card.appendChild(el("h4", null, "If you were born in a different country"));
+      card.appendChild(el("p", null, j.born_elsewhere_note));
+    }
+    if (role === "lives" && direction === "family-abroad") {
+      card.appendChild(el("h4", null, "If you were born in a different country"));
+      var gap = el("p");
+      gap.appendChild(el("span", "badge bad", "Not covered yet"));
+      gap.appendChild(document.createTextNode(" This entry does not say what applies if you were born abroad and your family lives here."));
+      card.appendChild(gap);
+    }
+    if (role === "born" && direction === "family-abroad") {
+      card.appendChild(el("h4", null, "If your family lives in a different country"));
+      card.appendChild(el("p", null, j.born_elsewhere_note));
+    }
   }
   if (j.what_might_change) {
     card.appendChild(el("h4", null, "What might change"));
@@ -308,15 +353,23 @@ function placeCard(j, roleText, showElsewhereNote) {
 }
 
 // The card shown for a place that is not covered.
-function notCoveredCard(roleText, data) {
+function notCoveredCard(roleText, data, both) {
   var card = el("article", "place-card");
   card.appendChild(el("p", "role", roleText));
   card.appendChild(el("h3", null, "Somewhere else"));
   var p = el("p");
   p.appendChild(el("span", "badge bad", "Not covered yet"));
-  p.appendChild(document.createTextNode(" This place is not in the data. Missing so far: " + data.not_covered));
+  p.appendChild(document.createTextNode(both
+    ? " Neither place is in the data, so this page cannot say which records exist or whether the two places share the same rules. Missing so far: " + data.not_covered
+    : " This place is not in the data. Missing so far: " + data.not_covered));
   card.appendChild(p);
   return card;
+}
+
+// Two places are in the same country only inside the UK, the US, Italy or Australia.
+// Jersey, Guernsey and the Isle of Man each have their own law, so they never are.
+function sameCountry(a, b) {
+  return a.country === b.country && a.country !== "Crown Dependencies";
 }
 
 function showResults(data) {
@@ -331,17 +384,34 @@ function showResults(data) {
   function find(name) {
     return data.jurisdictions.filter(function (j) { return j.jurisdiction === name; })[0];
   }
-  var same = born === lives;
-  if (same) {
-    out.appendChild(born === OTHER ? notCoveredCard("Where you were born and where your family lives", data)
-      : placeCard(find(born), "Where you were born and where your family lives", false));
-  } else {
-    out.appendChild(el("p", "notice", "You were born in one place and your family lives in another, so you may have two sets of papers. Both are shown below."));
-    out.appendChild(born === OTHER ? notCoveredCard("Where you were born", data)
-      : placeCard(find(born), "Where you were born", false));
-    out.appendChild(lives === OTHER ? notCoveredCard("Where your family lives", data)
-      : placeCard(find(lives), "Where your family lives", true));
+  // Neither place is covered: do not guess whether they are the same place.
+  if (born === OTHER && lives === OTHER) {
+    out.appendChild(notCoveredCard("Where you were born, and where your family lives", data, true));
+    return;
   }
+  // One place, chosen twice.
+  if (born === lives) {
+    out.appendChild(placeCard(find(born), "Where you were born and where your family lives", "both", false, data));
+    return;
+  }
+  // Only one of the two places is covered.
+  if (born === OTHER || lives === OTHER) {
+    out.appendChild(el("p", "notice", "Only one of your two places is covered so far. It is shown below, next to a note about the one that is missing."));
+    out.appendChild(born === OTHER ? notCoveredCard("Where you were born", data, false)
+      : placeCard(find(born), "Where you were born", "born", true, data));
+    out.appendChild(lives === OTHER ? notCoveredCard("Where your family lives", data, false)
+      : placeCard(find(lives), "Where your family lives", "lives", true, data));
+    return;
+  }
+  // Two covered places. The cross-border notes only appear if a border was crossed.
+  var bornPlace = find(born);
+  var livesPlace = find(lives);
+  var abroad = !sameCountry(bornPlace, livesPlace);
+  out.appendChild(el("p", "notice", abroad
+    ? "You were born in one place and your family lives in another, so you may have two sets of papers. Both are shown below."
+    : "You were born in one place and your family lives in another, in the same country. Both entries are shown below, because the rules can differ between them."));
+  out.appendChild(placeCard(bornPlace, "Where you were born", "born", abroad, data));
+  out.appendChild(placeCard(livesPlace, "Where your family lives", "lives", abroad, data));
 }
 
 // ---------- part 4: what we don't know yet ----------
@@ -447,16 +517,48 @@ function renderHero(counts, records) {
   });
 }
 
+// The finder works from the start, so pressing the button can never reload the page,
+// even if the data has not arrived.
+var recordsData = null;
+document.getElementById("finder").addEventListener("submit", function (event) {
+  event.preventDefault(); // stay on the page; nothing is sent anywhere
+  if (!recordsData) {
+    var out = document.getElementById("results");
+    out.innerHTML = "";
+    out.appendChild(el("p", "empty", "The records have not loaded. Please reload the page."));
+    return;
+  }
+  showResults(recordsData);
+});
+
+// If a place is changed after a result is shown, remove the old result,
+// so the page never shows records for a place that is no longer chosen.
+["born", "lives"].forEach(function (id) {
+  document.getElementById(id).addEventListener("change", function () {
+    var out = document.getElementById("results");
+    if (!out.firstChild) { return; }
+    out.innerHTML = "";
+    out.appendChild(el("p", "empty", "You changed a place. Press “Show the records” to see the new result."));
+  });
+});
+
+// Has the visitor moved the page themselves since it opened?
+var visitorMoved = false;
+["wheel", "touchstart", "keydown", "mousedown"].forEach(function (name) {
+  window.addEventListener(name, function () { visitorMoved = true; }, { passive: true });
+});
+
 Promise.all([load("headlines"), load("counts"), load("records")]).then(function (all) {
+  recordsData = all[2];
   renderHero(all[1], all[2]);
   renderHeadlines(all[0]);
   renderCount(all[1]);
   fillSelects(all[2]);
   renderGaps(all[2]);
-  document.getElementById("finder").addEventListener("submit", function (event) {
-    event.preventDefault(); // stay on the page; nothing is sent anywhere
-    showResults(all[2]);
-  });
+  // A link such as ...#records is placed by the browser before the charts are drawn,
+  // so it ends up in the wrong spot. Go to the section again now that the page is full.
+  var target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (target && !visitorMoved) { target.scrollIntoView(); }
 }).catch(function (err) {
   showError(err.message);
 });
