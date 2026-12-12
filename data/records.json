@@ -3,6 +3,7 @@
  "generated": "2026-12-12",
  "note": "General information, not legal advice. Each entry carries its own review status.",
  "not_covered": "Every other country.",
+ "note_direction": {"United States": "family-abroad"},
  "jurisdictions": [
   {
    "jurisdiction": "England and Wales",
