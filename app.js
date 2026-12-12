@@ -5,7 +5,7 @@
 "use strict";
 
 // Change this number whenever the data files change.
-var DATA_VERSION = 3;
+var DATA_VERSION = 4;
 
 // ---------- small helpers ----------
 
@@ -101,14 +101,16 @@ function renderCount(data) {
   data.by_age.forEach(function (a) { if (a.worldwide > ageMax) ageMax = a.worldwide; });
   data.by_age.forEach(function (a) {
     var row = el("div", "row");
-    row.appendChild(el("div", "place", a.age + " (born " + a.born.toLowerCase() + ")"));
+    var head = el("div", "rowhead");
+    head.appendChild(el("span", "place", a.age + " (born " + a.born.toLowerCase() + ")"));
+    head.appendChild(el("span", "val", "about " + num(a.worldwide)));
+    row.appendChild(head);
     var track = el("div", "track");
     var bar = el("div", "bar");
     bar.style.left = "0";
     bar.style.width = (a.worldwide / ageMax * 100) + "%";
     track.appendChild(bar);
     row.appendChild(track);
-    row.appendChild(el("div", "val", "about " + num(a.worldwide) + " worldwide"));
     row.appendChild(el("div", "note", "of whom about " + num(a.english_speaking) + " are in families in English-speaking countries"));
     ageBox.appendChild(row);
   });
@@ -116,12 +118,19 @@ function renderCount(data) {
   // World chart: one row per place of birth, low to high, with a mark at the central estimate.
   var max = 0;
   data.world_by_birthplace.forEach(function (r) { if (r.high > max) max = r.high; });
+  // Places with 8,000 people or more are shown straight away. The rest open on request.
+  var SHOW_FROM = 8000;
+  var hidden = data.world_by_birthplace.filter(function (r) { return r.central < SHOW_FROM; }).length;
   var chart = document.getElementById("count-chart");
+  var chartMore = document.getElementById("count-chart-more");
+  document.getElementById("count-more-summary").textContent =
+    "Show the other " + hidden + " places";
   data.world_by_birthplace.forEach(function (r) {
     var row = el("div", "row");
     row.setAttribute("role", "row");
-    var head = el("div", "place", r.place);
-    head.appendChild(el("span", "badge " + (EVIDENCE[r.evidence_level] || "bad"), r.evidence));
+    var head = el("div", "rowhead");
+    head.appendChild(el("span", "place", r.place));
+    head.appendChild(el("span", "val", "about " + num(r.central)));
     row.appendChild(head);
     var track = el("div", "track");
     var bar = el("div", "bar");
@@ -132,12 +141,13 @@ function renderCount(data) {
     mark.style.left = (r.central / max * 100) + "%";
     track.appendChild(mark);
     row.appendChild(track);
-    row.appendChild(el("div", "val", "about " + num(r.central) + " (range " + num(r.low) + " to " + num(r.high) + ")"));
-    chart.appendChild(row);
+    var note = el("div", "note", "Range " + num(r.low) + " to " + num(r.high) + ". Evidence: ");
+    note.appendChild(el("span", "badge " + (EVIDENCE[r.evidence_level] || "bad"), r.evidence));
+    row.appendChild(note);
+    (r.central >= SHOW_FROM ? chart : chartMore).appendChild(row);
   });
   document.getElementById("count-legend").textContent =
-    "Each bar runs from the low estimate to the high estimate, and the dark line marks the central estimate. The scale ends at " +
-    num(max) + ". World total: about " + num(data.world_total.central) + " (range " + num(data.world_total.low) + " to " +
+    "Each bar runs from the low estimate to the high estimate, and the dark line marks the central estimate. World total: about " + num(data.world_total.central) + " (range " + num(data.world_total.low) + " to " +
     num(data.world_total.high) + "). People are counted where they were born.";
 
   // Table: families in English-speaking countries, by age.
@@ -258,12 +268,20 @@ function placeCard(j, roleText, showElsewhereNote) {
   card.appendChild(el("p", null, j.who_decides_parenthood));
 
   card.appendChild(el("h4", null, "Records that may exist about your birth"));
+  if (j.records.length) {
+    card.appendChild(el("p", "hint", "Open a record to see who holds it and how to ask."));
+  }
   if (!j.records.length) {
     card.appendChild(el("p", "empty", "No records are listed for this place yet."));
   }
   j.records.forEach(function (r) {
-    var rec = el("div", "record");
-    rec.appendChild(el("h4", null, r.name));
+    // Each record is a row you can open. The row shows the name and the age.
+    var rec = el("details", "record");
+    var summary = el("summary");
+    summary.appendChild(el("span", "rname", r.name));
+    var known = !isUnknown(r.age_you_can_ask);
+    summary.appendChild(el("span", "chip " + (known ? "known" : "unknownchip"), known ? ageText(r.age_you_can_ask) : "Age not known yet"));
+    rec.appendChild(summary);
     var dl = el("dl");
     addLine(dl, "What it shows", r.what_it_shows);
     addLine(dl, "Who holds it", r.held_by);
@@ -413,7 +431,24 @@ function showError(message) {
   main.insertBefore(p, main.firstChild);
 }
 
+// Three key numbers at the top of the page, taken from the data files.
+function renderHero(counts, records) {
+  var reviewed = records.jurisdictions.filter(function (j) { return j.review_status === "reviewed"; }).length;
+  var box = document.getElementById("hero-stats");
+  [
+    [String(counts.headline.countries_that_count_them), "countries count people born through surrogacy"],
+    ["~" + num(counts.headline.world_central), "people born through surrogacy, by my estimate"],
+    [String(records.jurisdictions.length), "places mapped here, " + reviewed + " fully reviewed by a lawyer"]
+  ].forEach(function (t) {
+    var item = el("div", "stat");
+    item.appendChild(el("div", "statnum", t[0]));
+    item.appendChild(el("div", "statlab", t[1]));
+    box.appendChild(item);
+  });
+}
+
 Promise.all([load("headlines"), load("counts"), load("records")]).then(function (all) {
+  renderHero(all[1], all[2]);
   renderHeadlines(all[0]);
   renderCount(all[1]);
   fillSelects(all[2]);

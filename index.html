@@ -5,47 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nobody Counts Us: surrogacy-born children after the headlines</title>
   <meta name="description" content="How many people were born through surrogacy, and which records about their birth exist. An open dataset and records finder.">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="hero">
-    <p class="kicker">Blind Spot Hackathon 2026 · key phrase: “After the headlines”</p>
-    <h1>Nobody Counts Us</h1>
-    <p class="lede">Surrogacy makes the news when a law passes, a ban is announced or a war breaks out. Then the news moves on and the children grow up. No country counts them, and nobody tells them in one place which records about their birth exist. My estimate is about 220,000 people, most of them still children.</p>
-    <p class="lede small">This page does two things: it shows the best available count, and it lists the records a surrogacy-born person can ask for, place by place.</p>
-    <nav aria-label="On this page">
+    <div class="wrap">
+      <p class="kicker">Blind Spot Hackathon 2026 · key phrase: “After the headlines”</p>
+      <h1>Nobody Counts Us</h1>
+      <p class="lede">Surrogacy makes the news when a law passes, a ban is announced or a war breaks out. Then the news moves on and the children grow up. No country counts them, and nobody tells them in one place which records about their birth exist. My estimate is about 220,000 people, most of them still children.</p>
+      <p class="lede small">This page does two things: it shows the best available count, and it lists the records a surrogacy-born person can ask for, place by place.</p>
+      <div id="hero-stats" class="hero-stats" aria-label="Key numbers"></div>
+      <p class="hero-actions">
+        <a class="btn" href="#records">Find the records</a>
+        <a class="btn ghost" href="#count">See the count</a>
+      </p>
+    </div>
+  </header>
+
+  <nav class="topnav" aria-label="On this page">
+    <div class="wrap">
       <a href="#headlines">After the headlines</a>
       <a href="#count">The count</a>
       <a href="#records">The records</a>
       <a href="#gaps">What we don’t know</a>
       <a href="#why">Why it matters</a>
+      <a href="#who">Who else</a>
       <a href="#limits">Limits</a>
-    </nav>
-  </header>
+    </div>
+  </nav>
 
-  <main id="main">
+  <main id="main" class="wrap">
     <p class="notice" role="note"><strong>This is information, not legal advice.</strong> Nothing you choose on this page is stored or sent anywhere.</p>
 
     <section id="headlines" aria-labelledby="h-headlines">
-      <h2 id="h-headlines">1. After the headlines</h2>
+      <h2 id="h-headlines"><span class="num">1</span>After the headlines</h2>
       <p>Three moments when surrogacy was front-page news, and what was left unanswered for the children afterwards.</p>
       <div id="headline-list" class="timeline" aria-live="polite"></div>
     </section>
 
     <section id="count" aria-labelledby="h-count">
-      <h2 id="h-count">2. The count</h2>
+      <h2 id="h-count"><span class="num">2</span>The count</h2>
       <p id="count-population"></p>
       <div id="count-tiles" class="tiles"></div>
-      <ul id="count-points"></ul>
+      <ul id="count-points" class="points"></ul>
 
       <h3>Most are still children</h3>
       <div id="age-chart" class="chart" aria-label="Estimated number of surrogacy-born people by age in 2026"></div>
 
       <h3>Where they were born</h3>
-      <div id="count-chart" class="chart" role="table" aria-label="Estimated number of people born through surrogacy, by place of birth"></div>
       <p class="legend" id="count-legend"></p>
+      <div id="count-chart" class="chart" role="table" aria-label="Estimated number of people born through surrogacy, by place of birth"></div>
+      <details class="more">
+        <summary id="count-more-summary">Show the other places</summary>
+        <div id="count-chart-more" class="chart"></div>
+      </details>
 
       <h3>Families in English-speaking countries</h3>
       <div class="table-wrap"><table id="family-table"></table></div>
@@ -67,7 +82,7 @@
     </section>
 
     <section id="records" aria-labelledby="h-records">
-      <h2 id="h-records">3. The records</h2>
+      <h2 id="h-records"><span class="num">3</span>The records</h2>
       <p>Choose where you were born and where your family lives. You will see which records exist, who holds them, the age at which you can ask, and whether a lawyer has checked the entry.</p>
       <p>Covered so far: England and Wales, Scotland, Northern Ireland, Jersey, Guernsey and the Isle of Man; all 50 US states and Washington DC; Italy; and Australia’s eight states and territories. Most of these have not been reviewed by a lawyer yet, and each one says so.</p>
       <form id="finder" class="finder">
@@ -86,7 +101,7 @@
     </section>
 
     <section id="gaps" aria-labelledby="h-gaps">
-      <h2 id="h-gaps">4. What we don’t know yet</h2>
+      <h2 id="h-gaps"><span class="num">4</span>What we don’t know yet</h2>
       <p id="gaps-summary"></p>
       <div class="table-wrap"><table id="gaps-table"></table></div>
       <details>
@@ -101,7 +116,10 @@
       <p>Knowing where you come from is treated as a right in the UN Convention on the Rights of the Child (articles 7 and 8). But the decisions about what gets recorded are made before the child can speak. The records end up in courts, birth registries, clinics and agencies, often in two countries, with different rules and different ages for asking.</p>
       <p>About 220,000 people is a small group next to climate change or pandemics. I think it still matters, for three reasons: it affects each person deeply, it is growing fast (about 12,000 births a year now, against about 1,300 in 2000), and the fix is cheap, because the fix is information. Almost three in five are under 12, so most of the people who will need these answers have not asked yet.</p>
 
-      <h2 id="who">Who else is working on it</h2>
+    </section>
+
+    <section id="who" aria-labelledby="h-who">
+      <h2 id="h-who">Who else is working on it</h2>
       <p>In summer 2026 I spent five weeks logging every organisation, book, paper and policy I could find, and what each one offers. I found help for parents, agencies and lawyers, and almost nothing written by or for the young people themselves.</p>
       <ul>
         <li><strong>Counting:</strong> no country counts people born through surrogacy. A few publish related numbers, such as court orders or clinic treatments.</li>
@@ -110,7 +128,10 @@
         <li><strong>Lawyers:</strong> two specialist surrogacy lawyers told me they did not know of anyone else doing this.</li>
       </ul>
 
-      <h2 id="limits">What this cannot do yet</h2>
+    </section>
+
+    <section id="limits" aria-labelledby="h-limits">
+      <h2 id="h-limits">What this cannot do yet</h2>
       <ul>
         <li>It covers 66 places in four countries plus the Crown Dependencies. Every other country is missing.</li>
         <li>Only four places are fully reviewed by a lawyer (Scotland, Jersey, California and Italy), and England and Wales is reviewed with parts still being checked. The other US states, all of Australia, Northern Ireland, Guernsey and the Isle of Man are not reviewed yet. Each entry says so.</li>
@@ -121,16 +142,16 @@
         <li>It is in English only.</li>
         <li>It cannot give legal advice, and it cannot tell you what is in your own file.</li>
       </ul>
-      <p><strong>Next step:</strong> add one place at a time, each checked by a lawyer before it is marked as reviewed, and add a source to every line.</p>
+      <p class="next"><strong>Next step:</strong> add one place at a time, each checked by a lawyer before it is marked as reviewed, and add a source to every line.</p>
     </section>
   </main>
 
-  <footer>
+  <footer class="wrap">
     <p>Built in 24 hours for the Blind Spot Hackathon, 12–13 December 2026, by Diego d’Aponte Semernin (team Co-Authored). “Not for surrogacy, not against it.”</p>
     <p>Code and first drafts written with Claude (Anthropic), directed and reviewed by me. Full credits are in the <a href="https://github.com/diego-daponte/nobody-counts-us#readme">README</a>.</p>
     <p>Privacy: this page has no cookies, no analytics and no forms that send data.</p>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
