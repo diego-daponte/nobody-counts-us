@@ -460,3 +460,28 @@ Promise.all([load("headlines"), load("counts"), load("records")]).then(function 
 }).catch(function (err) {
   showError(err.message);
 });
+
+// Mark the section being read in the bar of links at the top.
+function watchSections() {
+  if (!("IntersectionObserver" in window)) { return; }
+  var links = {};
+  document.querySelectorAll(".topnav a").forEach(function (a) {
+    links[a.getAttribute("href").slice(1)] = a;
+  });
+  var bar = document.querySelector(".topnav .wrap");
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var link = links[entry.target.id];
+      if (!entry.isIntersecting || !link) { return; }
+      Object.keys(links).forEach(function (id) { links[id].removeAttribute("aria-current"); });
+      link.setAttribute("aria-current", "true");
+      // On a phone the bar scrolls sideways, so keep the marked link in view.
+      bar.scrollLeft = link.offsetLeft - bar.offsetLeft - 16;
+    });
+  }, { rootMargin: "-15% 0px -75% 0px" });
+  Object.keys(links).forEach(function (id) {
+    var section = document.getElementById(id);
+    if (section) { observer.observe(section); }
+  });
+}
+watchSections();

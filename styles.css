@@ -79,18 +79,21 @@ header.hero { background: var(--hero-bg); color: var(--hero-ink); padding: 40px 
 header.hero :focus-visible { outline-color: var(--hero-accent); }
 
 /* ---------- Sticky section links ---------- */
-.topnav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-.topnav .wrap { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+/* A dark bar that continues the top band, so the links stand out on the light page. */
+.topnav { position: sticky; top: 0; z-index: 10; background: var(--hero-bg); border-top: 1px solid var(--hero-line); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+.topnav .wrap { display: flex; gap: 6px; padding-top: 8px; padding-bottom: 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .topnav .wrap::-webkit-scrollbar { display: none; }
 .topnav a {
-  flex: none; padding: 12px 10px; font-size: 0.9rem; font-weight: 600; white-space: nowrap;
-  text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent;
+  flex: none; padding: 8px 14px; border-radius: 999px; font-size: 0.95rem; font-weight: 600; white-space: nowrap;
+  text-decoration: none; color: var(--hero-ink); border: 1px solid transparent;
 }
-.topnav a:hover, .topnav a:focus { color: var(--ink); border-bottom-color: var(--accent); }
-.topnav a:first-child { padding-left: 0; }
+.topnav a:hover, .topnav a:focus { border-color: var(--hero-muted); }
+/* The section you are reading is marked in gold. app.js sets aria-current. */
+.topnav a[aria-current="true"] { background: var(--hero-accent); color: #14233a; }
+.topnav :focus-visible { outline-color: var(--hero-accent); }
 
 /* ---------- Sections ---------- */
-section { margin: 0; padding: 56px 0 8px; scroll-margin-top: 48px; }
+section { margin: 0; padding: 56px 0 8px; scroll-margin-top: 60px; }
 section + section { border-top: 1px solid var(--line); margin-top: 48px; }
 .notice { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 10px 14px; margin: 24px 0 0; font-size: 0.93rem; max-width: none; }
 .legend, .hint { color: var(--muted); font-size: 0.9rem; }
