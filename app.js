@@ -1,0 +1,342 @@
+// Nobody Counts Us
+// Plain JavaScript, no libraries. Everything on the page is built from three
+// data files in the data/ folder. Nothing the visitor chooses is stored or sent.
+
+"use strict";
+
+// ---------- small helpers ----------
+
+// Make a new HTML element with optional class and text.
+function el(tag, className, text) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
+}
+
+// Write a number with thousands separators, e.g. 13000 -> "13,000".
+function num(n) {
+  return n.toLocaleString("en-GB");
+}
+
+// True when a value is missing or marked as unknown in the data.
+function isUnknown(value) {
+  return value === undefined || value === null || value === "" || value === "unknown";
+}
+
+// Add a list of source links to a parent element.
+function addSources(parent, sources, label) {
+  if (!sources || !sources.length) return;
+  var p = el("p", "srcs", (label || "Sources") + ": ");
+  sources.forEach(function (s, i) {
+    if (i > 0) p.appendChild(document.createTextNode(" · "));
+    if (s.url) {
+      var a = el("a", null, s.title);
+      a.href = s.url;
+      a.rel = "noopener";
+      p.appendChild(a);
+    } else {
+      p.appendChild(document.createTextNode(s.title));
+    }
+  });
+  parent.appendChild(p);
+}
+
+// ---------- part 1: after the headlines ----------
+
+function renderHeadlines(data) {
+  var box = document.getElementById("headline-list");
+  data.items.forEach(function (item) {
+    var card = el("article", "headline");
+    card.appendChild(el("div", "when", item.date + " · " + item.place));
+    card.appendChild(el("div", "title", item.headline));
+    var after = el("p", "after");
+    after.appendChild(el("b", null, "After the headlines"));
+    after.appendChild(document.createTextNode(item.after));
+    card.appendChild(after);
+    addSources(card, item.sources);
+    box.appendChild(card);
+  });
+}
+
+// ---------- part 2: the count ----------
+
+// Words and colours for how each number was reached.
+var BASIS = {
+  official: { label: "official reports", cls: "ok" },
+  court: { label: "court orders", cls: "warn" },
+  clinic: { label: "clinic data", cls: "warn" },
+  estimate: { label: "estimate", cls: "warn" },
+  none: { label: "no data", cls: "bad" }
+};
+
+function renderCount(data) {
+  document.getElementById("count-population").textContent = data.population;
+
+  // Three headline tiles.
+  var tiles = document.getElementById("count-tiles");
+  [
+    [String(data.headline.countries_that_count_them), "countries that count people born through surrogacy"],
+    [data.headline.english_speaking, "aged 12 to 25 in English-speaking countries (estimate)"],
+    [data.headline.worldwide, "aged 12 to 25 worldwide (estimate)"]
+  ].forEach(function (t) {
+    var tile = el("div", "tile");
+    tile.appendChild(el("div", "big", t[0]));
+    tile.appendChild(el("div", "lab", t[1]));
+    tiles.appendChild(tile);
+  });
+
+  // The range chart. The scale runs from 0 to the largest "high" value.
+  var max = 0;
+  data.rows.forEach(function (r) { if (r.high && r.high > max) max = r.high; });
+  var chart = document.getElementById("count-chart");
+  data.rows.forEach(function (r) {
+    var row = el("div", "row");
+    row.setAttribute("role", "row");
+    var head = el("div", "place", r.place);
+    var b = BASIS[r.basis] || BASIS.estimate;
+    head.appendChild(el("span", "badge " + b.cls, b.label));
+    row.appendChild(head);
+
+    var track = el("div", "track");
+    if (r.low !== null && r.high !== null) {
+      var bar = el("div", "bar");
+      bar.style.left = (r.low / max * 100) + "%";
+      bar.style.width = ((r.high - r.low) / max * 100) + "%";
+      track.appendChild(bar);
+      row.appendChild(track);
+      row.appendChild(el("div", "val", num(r.low) + " to " + num(r.high)));
+    } else {
+      track.className = "track nodata";
+      row.appendChild(track);
+      row.appendChild(el("div", "val", r.text));
+    }
+    row.appendChild(el("div", "note", r.basis_note));
+    chart.appendChild(row);
+  });
+  document.getElementById("count-legend").textContent =
+    "Each bar runs from the low estimate to the high estimate. The scale ends at " + num(max) +
+    ". A striped bar means there is no number to draw.";
+
+  // Method, caveats, growth and sources.
+  document.getElementById("count-method").textContent = data.method;
+  [["count-caveats", data.caveats], ["count-growth", data.growth]].forEach(function (pair) {
+    var ul = document.getElementById(pair[0]);
+    pair[1].forEach(function (text) { ul.appendChild(el("li", null, text)); });
+  });
+  var src = document.getElementById("count-sources");
+  data.sources.forEach(function (s) {
+    var li = el("li");
+    if (s.url) {
+      var a = el("a", null, s.title);
+      a.href = s.url;
+      a.rel = "noopener";
+      li.appendChild(a);
+    } else {
+      li.textContent = s.title + " (no link)";
+    }
+    src.appendChild(li);
+  });
+}
+
+// ---------- part 3: the records finder ----------
+
+var REVIEW = {
+  "reviewed": { label: "Reviewed by a lawyer", cls: "ok" },
+  "reviewed-partly": { label: "Reviewed, parts being checked", cls: "warn" },
+  "not-reviewed": { label: "Not reviewed yet", cls: "bad" }
+};
+
+var OTHER = "__other__";
+
+// Fill both dropdowns from the data.
+function fillSelects(data) {
+  ["born", "lives"].forEach(function (id) {
+    var select = document.getElementById(id);
+    var first = el("option", null, "Choose a place");
+    first.value = "";
+    select.appendChild(first);
+    data.jurisdictions.forEach(function (j) {
+      var opt = el("option", null, j.jurisdiction + " (" + j.country + ")");
+      opt.value = j.jurisdiction;
+      select.appendChild(opt);
+    });
+    var other = el("option", null, "Somewhere else");
+    other.value = OTHER;
+    select.appendChild(other);
+  });
+}
+
+// Show a value, or a clear "Not known yet" marker.
+function valueNode(value) {
+  if (isUnknown(value)) return el("span", "unknown", "Not known yet");
+  return document.createTextNode(String(value));
+}
+
+// One line of a record: a label and its value.
+function addLine(dl, label, value, extraClass) {
+  dl.appendChild(el("dt", null, label));
+  var dd = el("dd", extraClass || null);
+  dd.appendChild(valueNode(value));
+  dl.appendChild(dd);
+}
+
+// Build the card for one place.
+function placeCard(j, roleText, showElsewhereNote) {
+  var card = el("article", "place-card");
+  card.appendChild(el("p", "role", roleText));
+  card.appendChild(el("h3", null, j.jurisdiction + ", " + j.country));
+
+  var rv = REVIEW[j.review_status] || REVIEW["not-reviewed"];
+  var review = el("p", "review");
+  review.appendChild(el("span", "badge " + rv.cls, rv.label));
+  review.appendChild(document.createTextNode(" " + j.review_note + " Last checked: " + j.last_checked + "."));
+  card.appendChild(review);
+
+  card.appendChild(el("h4", null, "Who decided who your legal parents are"));
+  card.appendChild(el("p", null, j.who_decides_parenthood));
+
+  card.appendChild(el("h4", null, "Records that may exist about your birth"));
+  j.records.forEach(function (r) {
+    var rec = el("div", "record");
+    rec.appendChild(el("h4", null, r.name));
+    var dl = el("dl");
+    addLine(dl, "What it shows", r.what_it_shows);
+    addLine(dl, "Who holds it", r.held_by);
+    addLine(dl, "Age you can ask", isUnknown(r.age_you_can_ask) ? "unknown" : "From " + r.age_you_can_ask, "age");
+    addLine(dl, "How to ask", r.how_to_ask);
+    if (r.conditions) addLine(dl, "Conditions", r.conditions);
+    rec.appendChild(dl);
+    if (r.caveat) rec.appendChild(el("div", "caveat", "Note: " + r.caveat));
+    card.appendChild(rec);
+  });
+
+  if (showElsewhereNote && j.born_elsewhere_note) {
+    card.appendChild(el("h4", null, "If you were born in a different country"));
+    card.appendChild(el("p", null, j.born_elsewhere_note));
+  }
+  if (j.what_might_change) {
+    card.appendChild(el("h4", null, "What might change"));
+    card.appendChild(el("p", null, j.what_might_change));
+  }
+  var basis = el("p", "srcs", "Based on: " + j.basis);
+  card.appendChild(basis);
+  addSources(card, j.further_reading, "Further reading");
+  return card;
+}
+
+// The card shown for a place that is not covered.
+function notCoveredCard(roleText, data) {
+  var card = el("article", "place-card");
+  card.appendChild(el("p", "role", roleText));
+  card.appendChild(el("h3", null, "Somewhere else"));
+  var p = el("p");
+  p.appendChild(el("span", "badge bad", "Not covered yet"));
+  p.appendChild(document.createTextNode(" This place is not in the data. Missing so far: " + data.not_covered));
+  card.appendChild(p);
+  return card;
+}
+
+function showResults(data) {
+  var born = document.getElementById("born").value;
+  var lives = document.getElementById("lives").value;
+  var out = document.getElementById("results");
+  out.innerHTML = "";
+  if (!born || !lives) {
+    out.appendChild(el("p", "empty", "Choose both places, then press the button."));
+    return;
+  }
+  function find(name) {
+    return data.jurisdictions.filter(function (j) { return j.jurisdiction === name; })[0];
+  }
+  var same = born === lives;
+  if (same) {
+    out.appendChild(born === OTHER ? notCoveredCard("Where you were born and where your family lives", data)
+      : placeCard(find(born), "Where you were born and where your family lives", false));
+  } else {
+    out.appendChild(el("p", "notice", "You were born in one place and your family lives in another, so you may have two sets of papers. Both are shown below."));
+    out.appendChild(born === OTHER ? notCoveredCard("Where you were born", data)
+      : placeCard(find(born), "Where you were born", false));
+    out.appendChild(lives === OTHER ? notCoveredCard("Where your family lives", data)
+      : placeCard(find(lives), "Where your family lives", true));
+  }
+}
+
+// ---------- part 4: what we don't know yet ----------
+
+function renderGaps(data) {
+  var table = document.getElementById("gaps-table");
+  var headRow = el("tr");
+  ["Place", "Review", "Records listed", "Age to ask not known", "How to ask not known", "Open questions"].forEach(function (h) {
+    headRow.appendChild(el("th", null, h));
+  });
+  table.appendChild(headRow);
+
+  var totals = { records: 0, age: 0, how: 0, open: 0, reviewed: 0 };
+  var list = document.getElementById("gaps-list");
+
+  data.jurisdictions.forEach(function (j) {
+    var ageUnknown = j.records.filter(function (r) { return isUnknown(r.age_you_can_ask); }).length;
+    var howUnknown = j.records.filter(function (r) { return isUnknown(r.how_to_ask); }).length;
+    totals.records += j.records.length;
+    totals.age += ageUnknown;
+    totals.how += howUnknown;
+    totals.open += j.unknowns.length;
+    if (j.review_status === "reviewed") totals.reviewed += 1;
+
+    var tr = el("tr");
+    tr.appendChild(el("td", null, j.jurisdiction));
+    var rv = REVIEW[j.review_status] || REVIEW["not-reviewed"];
+    var tdR = el("td");
+    tdR.appendChild(el("span", "badge " + rv.cls, rv.label));
+    tr.appendChild(tdR);
+    tr.appendChild(el("td", "num", String(j.records.length)));
+    tr.appendChild(el("td", "num", String(ageUnknown)));
+    tr.appendChild(el("td", "num", String(howUnknown)));
+    tr.appendChild(el("td", "num", String(j.unknowns.length)));
+    table.appendChild(tr);
+
+    list.appendChild(el("h4", null, j.jurisdiction));
+    var ul = el("ul");
+    j.unknowns.forEach(function (u) { ul.appendChild(el("li", null, u)); });
+    list.appendChild(ul);
+  });
+
+  document.getElementById("gaps-summary").textContent =
+    data.jurisdictions.length + " places covered, " + totals.reviewed + " fully reviewed by a lawyer. " +
+    totals.records + " records listed. For " + totals.age + " of them the age you can ask is not known, and for " +
+    totals.how + " the way to ask is not known. Not covered at all: " + data.not_covered;
+}
+
+// ---------- start ----------
+
+// Load one JSON file. A copy of the data can also be placed on the page
+// itself (window.NCU_INLINE), which is used for offline previews.
+function load(name) {
+  if (window.NCU_INLINE && window.NCU_INLINE[name]) {
+    return Promise.resolve(window.NCU_INLINE[name]);
+  }
+  return fetch("data/" + name + ".json").then(function (res) {
+    if (!res.ok) throw new Error("Could not load " + name);
+    return res.json();
+  });
+}
+
+function showError(message) {
+  var main = document.getElementById("main");
+  var p = el("p", "notice", "Sorry, the data could not be loaded (" + message + "). Please reload the page.");
+  main.insertBefore(p, main.firstChild);
+}
+
+Promise.all([load("headlines"), load("counts"), load("records")]).then(function (all) {
+  renderHeadlines(all[0]);
+  renderCount(all[1]);
+  fillSelects(all[2]);
+  renderGaps(all[2]);
+  document.getElementById("finder").addEventListener("submit", function (event) {
+    event.preventDefault(); // stay on the page; nothing is sent anywhere
+    showResults(all[2]);
+  });
+}).catch(function (err) {
+  showError(err.message);
+});
