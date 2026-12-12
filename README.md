@@ -87,7 +87,7 @@ The page stores nothing and sends nothing. There are no cookies, no analytics an
 
 ## Credits
 
-**AI tools.** The code, the data files and the first drafts of the text were written by Claude (Anthropic), used in the Claude desktop app on a parent's account. I directed the work, chose what to build, checked it against my sources and edited the text. The demo video is recorded by me. A log of what was asked and what was kept is in `AI_LOG.md`.
+**AI tools.** The code, the data files and the first drafts of the text were written by Claude (Anthropic), used in the Claude desktop app on a parent's account. I directed the work, chose what to build, checked it against my sources and edited the text. In the demo video the voice and the picture are mine, recorded by me. Claude recorded the screen on the live site from my shot list, timed it to my voice, and added the captions and the pointer. A log of what was asked and what was kept is in `AI_LOG.md`.
 
 **Earlier work.** The research behind the data was done for my project Co-Authored (co-authored.org, in private beta) between July and December 2026: a legal map of surrogacy records, reviewed in part by lawyers, and an estimate of how many people have been born through surrogacy (working paper, version 2, 12 December 2026). I declared this to the organisers on 1 December 2026 and they approved its use on 10 December 2026. No code existed before kickoff.
 
