@@ -87,12 +87,12 @@ The page stores nothing and sends nothing. There are no cookies, no analytics an
 
 ## Credits
 
-**AI tools.** The code, the data files and the first drafts of the text were written by Claude (Anthropic), used in the Claude desktop app on a parent's account. I directed the work, chose what to build, checked it against my sources and edited the text. In the demo video the voice and the picture are mine, recorded by me. Claude recorded the screen on the live site from my shot list, timed it to my voice, and added the captions and the pointer. A log of what was asked and what was kept is in `AI_LOG.md`.
+**AI tools.** I built the code, the data files and the first drafts of the text vibe-coding with Claude (Anthropic), used in the Claude desktop app. I directed the work, chose what to build, checked it against my sources, research and edited the text. In the demo video the voice and the picture are mine, recorded by me. I instructed Claude to record the screen on the live site from my shot list, timed it to my voice, and added the captions and the pointer. A log of what was asked and what was kept is in `AI_LOG.md`.
 
-**Earlier work.** The research behind the data was done for my project Co-Authored (co-authored.org, in private beta) between July and December 2026: a legal map of surrogacy records, reviewed in part by lawyers, and an estimate of how many people have been born through surrogacy (working paper, version 2, 12 December 2026). I declared this to the organisers on 1 December 2026 and they approved its use on 10 December 2026. No code existed before kickoff.
+**Earlier work.** The research behind the data was done for my project Co-Authored (co-authored.org, in private beta) between July and December 2026: a legal map of surrogacy records, reviewed in part by lawyers, and an estimate of how many people have been born through surrogacy (working paper, version 2, updated on 12 December 2026 for the Blind Spot Hackathon). I declared this to the organisers on 1 December 2026 and they approved its use on 10 December 2026. No code existed before kickoff.
 
-**Planning.** Before the event I prepared a plan with help from my father and Claude. This was declared in the same email.
+**Planning.** Before the event I prepared a draft plan with different ideas before the key phrase was disclosed on 12 December 2026 in the live zoom call. This was declared in the same email.
 
-**Libraries and assets.** No libraries. The site uses plain HTML, CSS and JavaScript and system fonts. The one asset is the logo (`favicon.svg`, also drawn in the page header): Claude drew five options and I chose the tally, four counted strokes and a fifth that is only dots. Data sources are listed in the data files and on the page.
+**Libraries and assets.** No libraries. The site uses plain HTML, CSS and JavaScript and system fonts. The one asset is the logo (`favicon.svg`, also drawn in the page header): I instructed Claude to draw several options and I chose the tally, four counted strokes and a fifth that is only dots. Data sources are listed in the data files and on the page.
 
 **Licence.** Code: MIT. Data and text: CC BY 4.0.
