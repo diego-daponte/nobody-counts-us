@@ -19,5 +19,6 @@ Tool: Claude (Anthropic), in the Claude desktop app, on a parent's account. All 
 | Sat 12 Dec, 22:30 | Change the “last checked” date on the 60 entries dated 6 December (the US, Italy and Australia) to 12 December. | (Diego: fill in.) |
 | Sat 12 Dec, 23:00 | Check the ten findings from my own code review against the code, then fix the ones I approved: the finder’s cross-border note, the age label, old results staying on screen, the “Somewhere else” messages, direct links, the button when data fails to load, and the wording of the UK method, the rounding and the limits. | All ten were confirmed. I left finding 7 (chart markup) and the larger part of finding 6. I then confirmed the last step of the UK method from my working (projected births in 2025 and 2026, which have no court order yet), and the line now includes it. |
 | Sat 12 Dec, 23:35 | Make the demo video from my own voice-and-face recording and my shot list: record the screen on the live site, time it to my voice, and add captions, a pointer and my picture in the corner. | (Diego: fill in after watching it.) |
+| Sun 13 Dec, 09:35 | Shorten the page footer to “Full credits are in the README”, and re-record the last shot of the video to match. | My decision. The full credits stay in the README. |
 
 Add a line each time the tool is used again.
